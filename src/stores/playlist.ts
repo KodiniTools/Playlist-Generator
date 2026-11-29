@@ -86,6 +86,23 @@ interface SaveFilePickerWindow {
   }>
 }
 
+/** Speichert Text über einen Download-Link (Ersatz, wenn showSaveFilePicker fehlt). */
+function downloadText(text: string, fileName: string, mime: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type: mime }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = fileName
+  link.style.display = 'none'
+  document.body.appendChild(link)
+  try {
+    link.click()
+  } finally {
+    link.remove()
+    // Erst nach dem Klick freigeben, sonst bricht der Download in manchen Browsern ab.
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+}
+
 /**
  * Zustand der Wiedergabeliste (Dateien, Auswahl, Einstellungen, Undo/Redo,
  * IndexedDB-Persistenz). Die Watcher leben im Effect-Scope des Stores und
@@ -461,6 +478,17 @@ export const usePlaylistStore = defineStore('playlist', () => {
           accept: { [details.mime]: [details.ext] },
         },
       ],
+    }
+
+    // Firefox, Safari und Handy-Browser haben keinen Speicherdialog: normaler Download.
+    if (!('showSaveFilePicker' in window)) {
+      try {
+        downloadText(playlistContent.value, options.suggestedName, details.mime)
+        return true
+      } catch (err) {
+        console.error('Could not download the file:', err)
+        return false
+      }
     }
 
     try {
