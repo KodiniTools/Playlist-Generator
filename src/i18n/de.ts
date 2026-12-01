@@ -429,7 +429,7 @@ const de = {
   tool4_title: 'Wiedergabeliste-Konverter',
   tool4_desc:
     'Fügen Sie beliebig viele MP3- oder WAV-Dateien zu einer durchgehenden Audiodatei zusammen und exportieren Sie sie als MP3, OGG oder WebM.',
-  tool5_title: 'Audio-Cutter',
+  tool5_title: 'Audio-Schneider',
   tool5_desc:
     'Schneiden Sie Audiodateien millisekundengenau zu, mit Fade-In und Fade-Out, und exportieren Sie als MP3, WAV, OGG, AAC oder FLAC.',
   tool6_title: 'Audio-Visualizer',

@@ -19,7 +19,7 @@ describe('ToolsGrid', () => {
       'Grafischer Equalizer',
       'Audio-Konverter',
       'Wiedergabeliste-Konverter',
-      'Audio-Cutter',
+      'Audio-Schneider',
       'Audio-Visualizer',
     ])
 
