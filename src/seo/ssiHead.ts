@@ -101,6 +101,7 @@ export function ldChunks(limit: number = SSI_VALUE_LIMIT): string[] {
     {
       title: 'meta_title_landing',
       description: mark('description') as TranslationKey,
+      h1: 'hero_title',
       path: '/',
       schema: {
         type: mark('type') as 'WebApplication',
@@ -162,6 +163,7 @@ export function buildSsiVars(): string {
       ssiSet('pg_q', '') +
       ssiSet('pg_r', 'landing') +
       ssiSet('pg_t', '') +
+      ssiSet('pg_h', '') +
       ssiSet('pg_ty', '') +
       ssiSet('pg_ld', '') +
       ssiSet('pg_head', ''),
@@ -177,7 +179,8 @@ export function buildSsiVars(): string {
 
 /**
  * SSI-Block für den Bereich zwischen den Markern. Jede Kombination aus Sprache
- * und Route setzt Titel (`pg_t`), Description (`pg_d`) und Pfad (`pg_p`), bei
+ * und Route setzt Titel (`pg_t`), Description (`pg_d`), H1 (`pg_h`, ausgegeben in
+ * `<div id="app">`, Vue ersetzt sie beim Start) und Pfad (`pg_p`), bei
  * Seiten mit strukturierten Daten zusätzlich Typ, Name, Beschreibung und System;
  * Canonical, hreflang und JSON-LD entstehen daraus. Unbekannte Pfade gelten als Startseite.
  */
@@ -192,6 +195,7 @@ export function buildSsiHead(t: Translations): string {
             'pg_d',
             `<meta name='description' content='${esc(t[lang][page.description])}' />`,
           ) +
+          ssiSet('pg_h', `<h1>${esc(t[lang][page.h1])}</h1>`) +
           ssiSet('pg_p', page.path) +
           (page.schema
             ? ssiSet('pg_ty', page.schema.type) +

@@ -20,6 +20,8 @@ export interface PageSchema {
 export interface PageMeta {
   title: TranslationKey
   description: TranslationKey
+  /** Sichtbare H1 der Seite; steht per SSI schon im HTML, bevor die App startet. */
+  h1: TranslationKey
   path: string
   /** Fehlt bei Seiten ohne belegbare strukturierte Daten (FAQ, Blog). */
   schema?: PageSchema
@@ -33,20 +35,33 @@ export const PAGES: Readonly<Record<string, PageMeta>> = {
   landing: {
     title: 'meta_title_landing',
     description: 'meta_description_landing',
+    h1: 'hero_title',
     path: '/',
     schema: WEB_APP,
   },
   app: {
     title: 'meta_title_app',
     description: 'meta_description_app',
+    h1: 'main_title',
     path: '/app',
     schema: WEB_APP,
   },
-  faq: { title: 'meta_title_faq', description: 'meta_description_faq', path: '/faq' },
-  blog: { title: 'meta_title_blog', description: 'meta_description_blog', path: '/blog' },
+  faq: {
+    title: 'meta_title_faq',
+    description: 'meta_description_faq',
+    h1: 'faq_page_title',
+    path: '/faq',
+  },
+  blog: {
+    title: 'meta_title_blog',
+    description: 'meta_description_blog',
+    h1: 'blog_page_h1',
+    path: '/blog',
+  },
   download: {
     title: 'meta_title_download',
     description: 'meta_description_download',
+    h1: 'download_title',
     path: '/download',
     schema: {
       type: 'SoftwareApplication',

@@ -89,6 +89,46 @@ describe('buildSsiHead', () => {
   })
 })
 
+describe('H1 und Titellänge', () => {
+  const block = buildSsiVars() + buildSsiHead(t)
+
+  it('setzt je Sprache und Route eine H1, die zur sichtbaren Überschrift passt', () => {
+    for (const lang of ['de', 'en'] as const) {
+      for (const [key, page] of Object.entries(PAGES)) {
+        const branch = block
+          .split(/<!--# (?:if|elif|endif)/)
+          .find((part) => part.startsWith(` expr="$pg_k = ${lang}_${key}"`))!
+        expect(branch).toContain(`set var="pg_h" value="<h1>${t[lang][page.h1]}</h1>"`)
+      }
+    }
+  })
+
+  it('gibt die H1 in <div id="app"> aus, ohne SSI bleibt der Container leer', () => {
+    const html = applySsiHead(indexHtml(), t)
+    expect(html).toContain('<div id="app"><!--# echo var="pg_h" encoding="none" --></div>')
+    expect(withoutSsi(html)).toContain('<div id="app"></div>')
+    expect(count(withoutSsi(html), /<h1/g)).toBe(0)
+  })
+
+  it('Blog-H1 entspricht der Überschrift des Artikels', () => {
+    for (const [lang, file] of [
+      ['de', 'BlogArticleDe.vue'],
+      ['en', 'BlogArticleEn.vue'],
+    ] as const) {
+      const vue = readFileSync(resolve(ROOT, 'src/components/blog', file), 'utf8')
+      expect(vue.match(/<h1>([^<]+)<\/h1>/)?.[1]).toBe(t[lang].blog_page_h1)
+    }
+  })
+
+  it('Titel bleiben bei höchstens 65 Zeichen (Bing meldet längere als zu lang)', () => {
+    for (const lang of ['de', 'en'] as const) {
+      for (const page of Object.values(PAGES)) {
+        expect(t[lang][page.title].length).toBeLessThanOrEqual(65)
+      }
+    }
+  })
+})
+
 describe('applySsiHead', () => {
   it('ersetzt Marker und <html lang> in index.html', () => {
     const out = applySsiHead(indexHtml(), t)

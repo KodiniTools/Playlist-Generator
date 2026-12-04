@@ -19,7 +19,7 @@ const de = {
 
   // Download-Seite (Windows-App)
   nav_download: 'Download',
-  meta_title_download: 'Playlist Generator für Windows herunterladen – kostenlose Desktop-App',
+  meta_title_download: 'Playlist Generator für Windows – kostenlose Desktop-App',
   meta_description_download:
     'Den Audio Wiedergabeliste Generator als kostenlose Windows-App: Installer (.exe) oder MSI-Paket für Windows 10 und 11. Wiedergabelisten lokal auf dem PC erstellen.',
   download_eyebrow: 'Windows-App',
@@ -53,7 +53,7 @@ const de = {
     'Die App nutzt die WebView2-Laufzeit, die unter Windows 10 und 11 meist schon installiert ist. Fehlt sie, lädt der Installer sie automatisch nach.',
 
   // Seitentitel und Beschreibung (document.title, meta description)
-  meta_title_landing: 'M3U Playlist erstellen – Wiedergabeliste Generator online | KodiniTools',
+  meta_title_landing: 'M3U Playlist erstellen – Wiedergabeliste Generator | KodiniTools',
   meta_description_landing:
     'M3U Playlist erstellen aus MP3-, WAV- und FLAC-Dateien, auch als M3U8, PLS, XSPF, JSON oder CSV. Kostenlos, lokal im Browser, ohne Upload.',
   meta_title_app: 'Wiedergabeliste erstellen – Audio Wiedergabeliste Generator',
@@ -63,6 +63,7 @@ const de = {
   meta_description_faq:
     'Antworten zu M3U, XSPF und JSON, unterstützten Audioformaten, Pfaden in der Wiedergabeliste und Datenschutz.',
   meta_title_blog: 'Alle Funktionen im Detail – Audio Wiedergabeliste Generator',
+  blog_page_h1: 'Der ultimative Audio Wiedergabeliste Generator: Alle Funktionen im Detail',
   meta_description_blog:
     'Wie der Audio Wiedergabeliste Generator funktioniert: Formate, Sortierung, Tastenkürzel und Tipps für perfekte Wiedergabelisten.',
 
