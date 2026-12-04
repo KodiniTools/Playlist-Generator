@@ -60,6 +60,7 @@ const en: Record<TranslationKey, string> = {
   meta_description_faq:
     'Answers about M3U, XSPF and JSON, supported audio formats, paths in the playlist and privacy.',
   meta_title_blog: 'All Features in Detail – Audio Playlist Generator',
+  blog_page_h1: 'The Ultimate Audio Playlist Generator: All Features in Detail',
   meta_description_blog:
     'How the Audio Playlist Generator works: formats, sorting, keyboard shortcuts and tips for perfect playlists.',
 
