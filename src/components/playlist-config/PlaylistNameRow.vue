@@ -1,5 +1,5 @@
 <template>
-  <div class="tw:flex tw:flex-wrap tw:items-end tw:gap-3">
+  <div class="playlist-config__name tw:flex tw:flex-wrap tw:items-end tw:gap-3">
     <UiTextField
       id="playlistName"
       class="tw:min-w-0 tw:flex-1 tw:basis-64"

@@ -12,15 +12,17 @@ Es gibt zwei Sets, die parallel geladen werden:
 
 ## Dateien
 
-| Datei                            | Zweck                                                                                                                                      |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tokens.css` / `tokens-v2.css`   | **Laufzeit-Quellen.** CSS Custom Properties, Dark auf `:root`, Light auf `.light-theme`.                                                   |
-| `tokens.json` / `tokens-v2.json` | Maschinenlesbare Fassung (W3C-Design-Tokens-nah), `$extensions.css` nennt die Variable.                                                    |
-| `tokens.ts` / `tokens-v2.ts`     | Typisierter Zugriff für JS/TS.                                                                                                             |
-| `__tests__/tokens.spec.ts`       | Konsistenz v1: JSON ↔ CSS ↔ `main.css`, `var()`-Nutzung in Komponenten.                                                                    |
-| `__tests__/tokens-v2.spec.ts`    | Konsistenz v2 plus Namespace-Schutz und Kontrast-Audit (WCAG AA).                                                                          |
-| `__tests__/designTokens.spec.ts` | Alle Styles in `src/`: keine Farb-/Schrift-/Radius-Literale, Schatten nur Fokus-Ring/Overlay, nur definierte `--ds-*`, keine Token-Zyklen. |
-| `__tests__/tokenTestUtils.ts`    | Gemeinsame Helfer: CSS-Block-Parser, Token-Walker, Kontrastberechnung.                                                                     |
+| Datei                               | Zweck                                                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tokens.css` / `tokens-v2.css`      | **Laufzeit-Quellen.** CSS Custom Properties, Dark auf `:root`, Light auf `.light-theme`.                                                   |
+| `tokens.json` / `tokens-v2.json`    | Maschinenlesbare Fassung (W3C-Design-Tokens-nah), `$extensions.css` nennt die Variable.                                                    |
+| `tokens.ts` / `tokens-v2.ts`        | Typisierter Zugriff für JS/TS.                                                                                                             |
+| `__tests__/tokens.spec.ts`          | Konsistenz v1: JSON ↔ CSS ↔ `main.css`, `var()`-Nutzung in Komponenten.                                                                    |
+| `__tests__/tokens-v2.spec.ts`       | Konsistenz v2 plus Namespace-Schutz und Kontrast-Audit (WCAG AA).                                                                          |
+| `__tests__/designTokens.spec.ts`    | Alle Styles in `src/`: keine Farb-/Schrift-/Radius-Literale, Schatten nur Fokus-Ring/Overlay, nur definierte `--ds-*`, keine Token-Zyklen. |
+| `tokens-contrast.css`               | Themes `contrast-dark` und `contrast-light` plus flache Konsole (`--ds-console-*`) für beide.                                              |
+| `__tests__/tokens-contrast.spec.ts` | Kontrast-Themes: Text, Akzent, Status ≥ 7:1, Rahmen ≥ 3:1, weiße Schrift auf Gold ≥ 7:1, Konsole.                                          |
+| `__tests__/tokenTestUtils.ts`       | Gemeinsame Helfer: CSS-Block-Parser, Token-Walker, Kontrastberechnung.                                                                     |
 
 `main.css` bindet beide CSS-Dateien per `@import` ein, definiert selbst keine Variablen und enthält
 nur noch globale Basis-Regeln (Reset, Body, SSI-Footer, Bewegung, Druck) auf `--ds-*`.
@@ -32,6 +34,20 @@ SSI-Partials). Dark ist Standard. Tokens, die andere Variablen referenzieren, si
 Light-Selektoren erneut deklariert, weil `var()` innerhalb einer Custom Property auf dem
 deklarierenden Element aufgelöst wird. In v2 tragen beide Light-Selektoren den vollständigen Satz,
 damit auch die Partials `--ds-*` nutzen können.
+
+### Kontrast-Themes und Konsole
+
+`data-theme` kennt vier Werte: `dark`, `light`, `contrast-dark`, `contrast-light`. Die Kontrast-Themes
+setzt `useTheme.ts` automatisch, wenn das System „Mehr Kontrast“ verlangt (`prefers-contrast: more`);
+es gibt keinen Schalter. In `localStorage` (`theme`) steht nur `dark` oder `light`, nie ein
+Kontrast-Wert, weil alle KodiniTools-Seiten den Schlüssel teilen. `body.light-theme` wird nur im
+normalen Hell-Theme gesetzt: in `contrast-light` würde es die Werte von `:root` überdecken.
+
+Die `--ds-console-*` Tokens beschreiben die dunkle Konsole der App-Seite (Dateien, Code-Anzeige,
+Player). Sie sind in Hell und Dunkel gleich; in den Kontrast-Themes werden sie flach (schwarz, weiße
+Rahmen, kein Raster). `assets/kodini-console.css` legt innerhalb der Konsole die bekannten Tokens
+(`--ds-text`, `--ds-surface-*`, `--ds-accent` …) auf diese Farben, damit Buttons, Felder und Schalter
+ohne eigene Regel mitziehen.
 
 ## v2 verwenden
 

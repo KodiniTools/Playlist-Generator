@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Playlist Generator · Kontrast-Erweiterung zu Tokens v2
+   --------------------------------------------------------------------------
+   Zwei Themes für Menschen, die mehr Kontrast brauchen (Vorbild: MP3 Konverter,
+   tokens-contrast.css). Die App setzt sie automatisch, wenn das Betriebssystem
+   mehr Kontrast verlangt (prefers-contrast: more), siehe useTheme.ts.
+
+   Ziele: jeder Text-Token auf Fläche 0–2 mindestens 7:1 (WCAG AAA), Rahmen und
+   Akzent mindestens 3:1 zur Fläche, Text auf Gold-Flächen mindestens 7:1.
+   Geprüft in __tests__/tokens-contrast.spec.ts.
+
+   Der Fokus-Ring nutzt in beiden Themes die Textfarbe statt Gold. Die Konsole
+   der App (--ds-console-*) wird flach: kein Verlauf, kein Raster, weiße Rahmen.
+
+   body.light-theme wird in den Kontrast-Themes nicht gesetzt (useTheme.ts):
+   sonst würde der Hell-Satz von .light-theme die Werte von :root überdecken.
+   Composite-Tokens mit var() (z. B. --ds-card-gradient) lösen sich auf dem
+   deklarierenden Element auf und folgen damit automatisch den Flächen unten.
+   ========================================================================== */
+
+/* === Hell · Kontrast: vollständiger Satz, weil :root dunkel ist === */
+:root[data-theme='contrast-light'] {
+  --ds-surface-0: #f6f5f1;
+  --ds-surface-1: #ffffff;
+  --ds-surface-2: #f0eee8;
+  --ds-surface-3: #e8e5dd;
+  --ds-border: #8a8170;
+  --ds-border-strong: #6f6757;
+
+  --ds-text: #14213a;
+  --ds-text-2: #2f3a4f;
+  --ds-text-3: #3d475b;
+
+  --ds-accent: #6b4910;
+  --ds-accent-hover: #573b0d;
+  --ds-accent-soft: rgba(107, 73, 16, 0.14);
+  --ds-accent-fill: #6b4910;
+  --ds-accent-fill-hover: #573b0d;
+  --ds-accent-fill-grad: #6b4910;
+  --ds-accent-fill-grad-hover: #573b0d;
+  --ds-on-accent: #ffffff;
+  --ds-link: #0b4a8c;
+  --ds-heading-accent: #064f60;
+  --ds-title-gold: #5a3d0d;
+  --ds-title-blue: #004a87;
+
+  --ds-success: #0e5a30;
+  --ds-on-success: #ffffff;
+  --ds-warning: #6b450c;
+  --ds-danger: #922626;
+  --ds-info: #0b4a8c;
+
+  --ds-focus-ring: 0 0 0 2px var(--ds-surface-0), 0 0 0 4px var(--ds-text);
+  --ds-shadow-overlay: 0 8px 24px rgba(20, 33, 58, 0.12);
+  --ds-app-glow: none;
+  --ds-landing-glow: none;
+}
+
+/* === Dunkel · Kontrast: überschreibt nur, was sich gegenüber :root ändert === */
+:root[data-theme='contrast-dark'] {
+  --ds-border: #62799c;
+  --ds-border-strong: #7890b2;
+
+  --ds-text-2: #cdd5e0;
+  --ds-text-3: #bcc6d3;
+
+  --ds-accent: #e0b06a;
+  --ds-accent-hover: #ecc488;
+  --ds-accent-soft: rgba(224, 176, 106, 0.16);
+  --ds-accent-fill: #6b4910;
+  --ds-accent-fill-hover: #573b0d;
+  --ds-accent-fill-grad: #6b4910;
+  --ds-accent-fill-grad-hover: #573b0d;
+  --ds-link: #a3cdf9;
+  --ds-title-blue: #78c0f4;
+
+  --ds-success: #8ee3ae;
+  --ds-warning: #f2c867;
+  --ds-danger: #f8a5a5;
+  --ds-info: #a3cdf9;
+
+  --ds-focus-ring: 0 0 0 2px var(--ds-surface-0), 0 0 0 4px var(--ds-text);
+  --ds-app-glow: none;
+  --ds-landing-glow: none;
+}
+
+/* === Konsole in beiden Kontrast-Themes: flach, weiße Rahmen === */
+:root[data-theme='contrast-dark'],
+:root[data-theme='contrast-light'] {
+  --ds-console-bg: #000000;
+  --ds-console-btn: #000000;
+  --ds-console-btn-hover: #1a1a1a;
+  --ds-console-lcd-grid: none;
+  --ds-console-edge: #ffffff;
+  --ds-console-panel: #000000;
+  --ds-console-lcd: #000000;
+  --ds-console-key: #000000;
+  --ds-console-key-hover: #1a1a1a;
+  --ds-console-text: #ffffff;
+  --ds-console-muted: #ffffff;
+  --ds-console-gold: #ffd27a;
+  --ds-console-gold-soft: rgba(255, 210, 122, 0.16);
+  --ds-console-btn-edge: #ffffff;
+  --ds-console-focus: #ffffff;
+  --ds-console-danger: #ffb4b4;
+}

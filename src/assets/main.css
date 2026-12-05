@@ -17,10 +17,12 @@
 @import './tailwind.css';
 @import '../design-system/tokens.css';
 @import '../design-system/tokens-v2.css';
+@import '../design-system/tokens-contrast.css';
 @import './kodini-layout-stage1.css';
 @import './kodini-header-stage2.css';
 @import './kodini-controls-stage3.css';
 @import './kodini-playlist-stage4.css';
+@import './kodini-console.css';
 @import './kodini-landing-modern.css';
 @import './kodini-subpages-modern.css';
 
@@ -48,7 +50,8 @@
   color-scheme: dark;
 }
 
-:root[data-theme='light'] {
+:root[data-theme='light'],
+:root[data-theme='contrast-light'] {
   color-scheme: light;
 }
 
