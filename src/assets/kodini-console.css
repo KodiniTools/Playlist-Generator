@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Playlist Generator · Konsolen-Look der App-Seite
+   --------------------------------------------------------------------------
+   Moderner, kompakter Look nach dem Vorbild des MP3 Konverters: Titel in Gold
+   und Blau, links eine dunkle Konsole (Dateien), rechts die Karte „Vorschau &
+   Speichern“, unten der Player als Konsolenleiste.
+
+   Rein visuelle Schicht für die App-Route; Vue-Logik, Interaktion, Audio und
+   Stores bleiben unberührt. Dialoge werden an <body> teleportiert und stehen
+   ohne .app-page, sie ändern sich nicht.
+
+   - Farben, Verläufe und Raster kommen aus den --ds-console-* Tokens
+     (tokens-v2.css). Die Konsole bleibt in Hell und Dunkel dunkel; in den
+     Kontrast-Themes (tokens-contrast.css) wird sie flach mit weißen Rahmen.
+   - Konsolen-Bereiche legen die bekannten Tokens (--ds-text, --ds-surface-*,
+     --ds-border, --ds-accent, --ds-focus-ring …) auf die Konsolenfarben. So
+     folgen alle Bausteine darin (Buttons, Felder, Schalter, Liste) ohne eigene
+     Regel dem dunklen Look, auch im hellen Theme.
+   - `body` vor dem Selektor hebt die Spezifität über die scoped Regeln der
+     Komponenten und über die Etappen-Dateien, unabhängig von der Reihenfolge
+     der CSS-Chunks.
+   - Gold-Flächen mit Text bleiben der Primär-Button (--ds-accent-fill-grad,
+     weiße Schrift), kein heller Goldknopf mit dunkler Schrift.
+   ========================================================================== */
+
+/* === Konsolen-Bereiche: Tokens auf die Konsolenfarben legen === */
+body .app-page .playlist-config.ui-panel,
+body .app-page .playlist-preview__code,
+body .app-page .player {
+  --ds-surface-0: var(--ds-console-lcd);
+  --ds-surface-1: var(--ds-console-panel);
+  --ds-surface-2: var(--ds-console-key);
+  --ds-surface-3: var(--ds-console-key-hover);
+  --ds-border: var(--ds-console-edge);
+  --ds-border-strong: var(--ds-console-btn-edge);
+  --ds-text: var(--ds-console-text);
+  --ds-text-2: var(--ds-console-muted);
+  --ds-text-3: var(--ds-console-muted);
+  --ds-accent: var(--ds-console-gold);
+  --ds-accent-hover: var(--ds-console-gold);
+  --ds-accent-soft: var(--ds-console-gold-soft);
+  --ds-danger: var(--ds-console-danger);
+  --ds-focus-ring: 0 0 0 2px var(--ds-console-panel), 0 0 0 4px var(--ds-console-focus);
+  color: var(--ds-console-text);
+}
+
+/* === Titel: Gold und Blau, ohne sichtbaren Untertitel === */
+body .app-page .app-page__title {
+  color: var(--ds-title-gold);
+  font-weight: var(--ds-weight-regular);
+}
+
+body .app-page .app-page__title-accent {
+  color: var(--ds-title-blue);
+  white-space: nowrap;
+}
+
+/* Der Untertitel bleibt für Screenreader und Suchmaschinen im Text. */
+body .app-page .app-page__subtitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 769px) {
+  body .app-page .app-page__title {
+    font-size: var(--ds-text-3xl);
+  }
+
+  body .app-page .app-page__workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 33%);
+    gap: var(--ds-space-4);
+  }
+}
+
+body .app-page .app-page__main {
+  gap: var(--ds-space-4);
+}
+
+/* === Konsole (Dateien) === */
+body .app-page .playlist-config.ui-panel {
+  border-color: var(--ds-console-edge);
+  border-radius: calc(var(--ds-radius-lg) + var(--ds-space-1) + 2px);
+  background: var(--ds-console-bg);
+}
+
+body .app-page .playlist-config .ui-panel__header {
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-2);
+  border-bottom: 0;
+  background: none;
+}
+
+body .app-page .playlist-config .ui-panel__title {
+  font-weight: var(--ds-weight-regular);
+}
+
+body .app-page .playlist-config .ui-panel__count {
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--ds-console-gold);
+}
+
+body .app-page .playlist-config .ui-panel__body {
+  padding: 0 var(--ds-space-4) var(--ds-space-4);
+}
+
+body .app-page .playlist-config__body {
+  gap: var(--ds-space-3);
+}
+
+/* Ziel-Länge und Name nebeneinander (Klassen aus den Unterkomponenten) */
+@media (min-width: 641px) {
+  body .app-page .playlist-config__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  body .app-page .playlist-config__body > * {
+    grid-column: 1 / -1;
+  }
+
+  body .app-page .playlist-config__body > .playlist-config__target,
+  body .app-page .playlist-config__body > .playlist-config__name {
+    grid-column: auto;
+  }
+
+  body
+    .app-page
+    .playlist-config__body:not(:has(.playlist-config__target))
+    > .playlist-config__name {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Ablagefläche als schmale Anzeige */
+body .app-page .playlist-config .playlist-config__dropzone {
+  min-height: var(--ds-control-md);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: var(--ds-border-width) dashed var(--ds-console-btn-edge);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-console-lcd-grid), var(--ds-console-lcd);
+  color: var(--ds-console-text);
+}
+
+body .app-page .playlist-config .playlist-config__dropzone-icon {
+  color: var(--ds-console-gold);
+}
+
+body .app-page .playlist-config .playlist-config__dropzone--over,
+body .app-page .playlist-config .playlist-config__dropzone--scanning {
+  border-color: var(--ds-console-gold);
+}
+
+/* === Dateiliste als Anzeige === */
+body .app-page .playlist-config .ui-file-list {
+  gap: var(--ds-space-2);
+}
+
+body .app-page .playlist-config .ui-file-list__select-all {
+  color: var(--ds-console-text);
+}
+
+body .app-page .playlist-config .ui-file-list__checkbox {
+  accent-color: var(--ds-accent-fill);
+}
+
+body .app-page .playlist-config .ui-file-list__rows {
+  border-color: var(--ds-console-edge);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-console-lcd-grid), var(--ds-console-lcd);
+}
+
+body .app-page .playlist-config .ui-file-list__row {
+  height: var(--ds-control-md);
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+body .app-page .playlist-config .ui-file-list__row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body .app-page .playlist-config .ui-file-list__row--selected,
+body .app-page .playlist-config .ui-file-list__row--selected:hover,
+body .app-page .playlist-config .ui-file-list__row--playing,
+body .app-page .playlist-config .ui-file-list__row--playing:hover {
+  background: var(--ds-console-gold-soft);
+}
+
+body .app-page .playlist-config .ui-file-list__handle {
+  height: var(--ds-control-md);
+}
+
+body .app-page .playlist-config .ui-file-list__name {
+  font-weight: var(--ds-weight-regular);
+}
+
+body .app-page .playlist-config .ui-file-list__chip {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--ds-console-muted);
+}
+
+/* === Tasten, Felder und Schalter in der Konsole === */
+body .app-page .playlist-config .ui-button--secondary,
+body .app-page .playlist-config .ui-icon-button--secondary {
+  border-color: var(--ds-console-btn-edge);
+  background: var(--ds-console-btn);
+  color: var(--ds-console-text);
+}
+
+body .app-page .playlist-config .ui-button--secondary:hover:not(:disabled),
+body .app-page .playlist-config .ui-icon-button--secondary:hover:not(:disabled) {
+  border-color: var(--ds-console-gold);
+  background: var(--ds-console-btn-hover);
+}
+
+body .app-page .playlist-config .ui-button--ghost:hover:not(:disabled) {
+  border-color: var(--ds-console-btn-edge);
+  background: none;
+  color: var(--ds-console-text);
+}
+
+body .app-page .playlist-config .ui-segmented {
+  border-color: var(--ds-console-btn-edge);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+body .app-page .playlist-config .ui-segmented__option--active {
+  border-color: var(--ds-console-gold);
+  background: var(--ds-console-gold-soft);
+  color: var(--ds-console-gold);
+}
+
+body .app-page .playlist-config .ui-field__label {
+  color: var(--ds-console-muted);
+  font-weight: var(--ds-weight-regular);
+}
+
+body .app-page .playlist-config .ui-field__input {
+  height: var(--ds-control-md);
+  border-color: var(--ds-console-btn-edge);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-console-lcd);
+  color: var(--ds-console-text);
+}
+
+body .app-page .playlist-config .ui-field__input::placeholder {
+  color: var(--ds-console-muted);
+}
+
+body .app-page .playlist-config .ui-switch__track {
+  border: var(--ds-border-width) solid var(--ds-console-btn-edge);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+body .app-page .playlist-config .ui-switch__track--on {
+  border-color: var(--ds-console-gold);
+  background: var(--ds-accent-fill);
+}
+
+/* === Karte „Vorschau & Speichern“: Codefenster als Anzeige === */
+body .app-page .playlist-preview__code {
+  border-color: var(--ds-console-edge);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-console-lcd-grid), var(--ds-console-lcd);
+}
+
+body .app-page .playlist-preview__code-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background: none;
+}
+
+body .app-page .playlist-preview__lines {
+  min-height: 160px;
+  max-height: 240px;
+}
+
+body .app-page .playlist-preview__line-text--directive {
+  color: var(--ds-console-muted);
+}
+
+/* === Player als Konsolenleiste === */
+body .app-page .player {
+  border-top-color: var(--ds-console-edge);
+  background: var(--ds-console-bg);
+}
+
+body .app-page .player__art {
+  border: var(--ds-border-width) solid var(--ds-console-btn-edge);
+  background: var(--ds-console-btn);
+  color: var(--ds-console-gold);
+}
+
+body .app-page .player__seek-track {
+  border: var(--ds-border-width) solid var(--ds-console-btn-edge);
+  background: var(--ds-console-lcd);
+}
+
+body .app-page .player__queue {
+  border-color: var(--ds-console-edge);
+  background: var(--ds-console-panel);
+}
+
+body .app-page .player__queue-header {
+  border-bottom-color: var(--ds-console-edge);
+  background: var(--ds-console-key);
+}
+
+body .app-page .player__queue-item:not(.player__queue-item--active):hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* === Kontrast-Themes: Primär-Buttons bekommen einen weißen Rahmen === */
+:root[data-theme^='contrast-'] body .app-page .ui-button--primary {
+  border-color: var(--ds-text);
+}

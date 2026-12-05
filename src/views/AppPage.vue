@@ -8,7 +8,9 @@
 
     <main class="app-page__main">
       <header class="app-page__intro">
-        <h1 class="app-page__title">{{ t('main_title') }}</h1>
+        <h1 class="app-page__title">
+          {{ titleHead }} <span class="app-page__title-accent">{{ titleLast }}</span>
+        </h1>
         <p class="app-page__subtitle">{{ t('subtitle') }}</p>
       </header>
 
@@ -131,6 +133,17 @@
   const { handoffOffer, handoffDescription, offerTextEditor, declineHandoff, acceptHandoff } =
     useTextEditorHandoff()
   const { showUndoToast, undo, redo } = useUndoToast()
+
+  // Titel am letzten Leerzeichen geteilt: Rest in Gold, letztes Wort in Logo-Blau.
+  const titleParts = computed(() => {
+    const title = t.value('main_title')
+    const cut = title.lastIndexOf(' ')
+    return cut === -1
+      ? { head: '', last: title }
+      : { head: title.slice(0, cut), last: title.slice(cut + 1) }
+  })
+  const titleHead = computed(() => titleParts.value.head)
+  const titleLast = computed(() => titleParts.value.last)
 
   // --- Kind-Komponenten -----------------------------------------------------------
 

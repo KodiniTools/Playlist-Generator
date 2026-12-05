@@ -1,5 +1,9 @@
 <template>
-  <form class="tw:flex tw:flex-col tw:gap-2" novalidate @submit.prevent="onSubmit">
+  <form
+    class="playlist-config__target tw:flex tw:flex-col tw:gap-2"
+    novalidate
+    @submit.prevent="onSubmit"
+  >
     <div class="tw:flex tw:flex-wrap tw:items-end tw:gap-4">
       <UiTextField
         class="tw:w-40"
