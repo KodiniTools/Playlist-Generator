@@ -44,6 +44,54 @@ describe('PlaylistPreview', () => {
     )
   })
 
+  describe('große Ansicht', () => {
+    afterEach(() => {
+      document.body.innerHTML = ''
+    })
+
+    it('ist geschlossen, bis ins Code-Fenster geklickt wird, und zeigt dann alle Zeilen', async () => {
+      const wrapper = mount(PlaylistPreview, {
+        props: { outputFormat: 'm3u', playlistContent: content, playlistName: 'Mix' },
+        attachTo: document.body,
+      })
+      expect(document.querySelector('[role="dialog"]')).toBeNull()
+
+      await wrapper.get('.playlist-preview__code').trigger('click')
+      const dialog = document.querySelector('[role="dialog"]')
+      expect(dialog).not.toBeNull()
+      expect(dialog?.querySelectorAll('[data-test="preview-full"] li')).toHaveLength(3)
+      expect(dialog?.textContent).toContain('Mix.m3u')
+      wrapper.unmount()
+    })
+
+    it('öffnet über den Vergrößern-Button und schließt über Escape', async () => {
+      const wrapper = mount(PlaylistPreview, {
+        props: { outputFormat: 'm3u', playlistContent: content },
+        attachTo: document.body,
+      })
+      await wrapper.get('[data-action="preview-enlarge"]').trigger('click')
+      expect(document.querySelector('[role="dialog"]')).not.toBeNull()
+
+      document
+        .querySelector('[role="dialog"]')
+        ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      await flushPromises()
+      expect(document.querySelector('[role="dialog"]')).toBeNull()
+      wrapper.unmount()
+    })
+
+    it('öffnet ohne Inhalt nicht', async () => {
+      const wrapper = mount(PlaylistPreview, {
+        props: { outputFormat: 'm3u', playlistContent: '' },
+        attachTo: document.body,
+      })
+      await wrapper.get('.playlist-preview__code').trigger('click')
+      expect(document.querySelector('[role="dialog"]')).toBeNull()
+      expect(wrapper.find('[data-action="preview-enlarge"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+  })
+
   it('meldet den Formatwechsel und blendet den Hinweis bei JSON aus', async () => {
     const wrapper = mountPreview()
     await wrapper.get('#outputFormat').setValue('json')
@@ -106,7 +154,9 @@ describe('PlaylistPreview', () => {
 
   it('bietet Kopieren nur einmal an, in der Aktionsleiste', () => {
     const wrapper = mountPreview()
-    expect(wrapper.find('.playlist-preview__code-header .ui-icon-button').exists()).toBe(false)
+    expect(wrapper.find('.playlist-preview__code-header [aria-label="Kopieren"]').exists()).toBe(
+      false,
+    )
     const copyButtons = wrapper.findAll('button[aria-label="Kopieren"]')
     expect(copyButtons).toHaveLength(1)
     expect(wrapper.find('.playlist-preview__actions [aria-label="Kopieren"]').exists()).toBe(true)

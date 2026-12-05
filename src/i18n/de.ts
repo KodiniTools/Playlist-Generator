@@ -146,6 +146,7 @@ const de = {
   placeholder_name: 'Geben Sie einen Namen ein...',
   preview_title: 'Vorschau & Speichern',
   preview_notes: 'Hinweise zum Format',
+  preview_enlarge: 'Vorschau vergrößern',
   label_format: 'Vorschau-Format',
   format_youtube: 'YouTube-Kapitel',
   format_markdown: 'Markdown (Discord, Reddit)',

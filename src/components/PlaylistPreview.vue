@@ -46,12 +46,37 @@
         />
       </div>
 
-      <div class="playlist-preview__code">
+      <div
+        :class="['playlist-preview__code', { 'playlist-preview__code--zoomable': hasContent }]"
+        @click="openFull"
+      >
         <div class="playlist-preview__code-header">
           <span class="playlist-preview__file-name">{{ fileName }}</span>
           <span v-if="hasContent" class="playlist-preview__line-count">
             {{ lineCount }} {{ t('lines') }}
           </span>
+          <UiIconButton
+            v-if="hasContent"
+            size="sm"
+            :label="t('preview_enlarge')"
+            aria-haspopup="dialog"
+            data-action="preview-enlarge"
+            @click.stop="fullOpen = true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </UiIconButton>
         </div>
 
         <ol v-if="hasContent" class="playlist-preview__lines">
@@ -178,6 +203,20 @@
       </div>
     </div>
     <ShareImageDialog :open="shareImageOpen" @close="shareImageOpen = false" />
+    <UiDialog size="lg" :open="fullOpen" :title="fileName" @close="fullOpen = false">
+      <ol class="playlist-preview__lines playlist-preview__lines--full" data-test="preview-full">
+        <li v-for="(line, index) in lines" :key="index" class="playlist-preview__line">
+          <span class="playlist-preview__line-number" aria-hidden="true">{{ index + 1 }}</span>
+          <span
+            :class="[
+              'playlist-preview__line-text',
+              { 'playlist-preview__line-text--directive': isDirective(line) },
+            ]"
+            >{{ line }}</span
+          >
+        </li>
+      </ol>
+    </UiDialog>
   </UiPanel>
 </template>
 
@@ -187,6 +226,7 @@
   import {
     UiButton,
     UiCallout,
+    UiDialog,
     UiEmptyState,
     UiIconButton,
     UiPanel,
@@ -248,6 +288,14 @@
 
   const localFormat = ref<OutputFormat>(props.outputFormat)
   const shareImageOpen = ref(false)
+  const fullOpen = ref(false)
+
+  /** Klick ins Code-Fenster öffnet die große Ansicht, außer beim Markieren von Text. */
+  const openFull = () => {
+    if (!hasContent.value) return
+    if (window.getSelection()?.toString()) return
+    fullOpen.value = true
+  }
 
   watch(
     () => props.outputFormat,
@@ -426,6 +474,17 @@
     border-radius: var(--ds-radius-md);
     background: var(--ds-surface-0);
     overflow: hidden;
+  }
+
+  .playlist-preview__code--zoomable {
+    cursor: zoom-in;
+  }
+
+  .playlist-preview__lines--full {
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    cursor: text;
   }
 
   .playlist-preview__code-header {
