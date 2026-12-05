@@ -5,7 +5,7 @@
         <div
           :id="dialogId"
           ref="panel"
-          class="ui-dialog"
+          :class="['ui-dialog', `ui-dialog--${size}`]"
           role="dialog"
           aria-modal="true"
           :aria-labelledby="titleId"
@@ -62,8 +62,10 @@
       closeLabel?: string
       /** Eigene id, z. B. für aria-controls am auslösenden Button. */
       id?: string
+      /** `lg`: breit und hoch, der Inhalt scrollt, Kopfzeile bleibt stehen. */
+      size?: 'md' | 'lg'
     }>(),
-    { closeLabel: undefined },
+    { closeLabel: undefined, size: 'md' },
   )
 
   const emit = defineEmits<{
@@ -141,6 +143,19 @@
     display: flex;
     flex-direction: column;
     gap: var(--ds-space-3);
+  }
+
+  .ui-dialog--lg {
+    width: min(960px, 100%);
+    height: calc(100vh - 2 * var(--ds-space-4));
+    max-height: 760px;
+    overflow: hidden;
+  }
+
+  .ui-dialog--lg .ui-dialog__body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
   }
 
   .ui-dialog:focus {
