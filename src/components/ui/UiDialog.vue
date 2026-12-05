@@ -62,7 +62,7 @@
       closeLabel?: string
       /** Eigene id, z. B. für aria-controls am auslösenden Button. */
       id?: string
-      /** `lg`: breit und hoch, der Inhalt scrollt, Kopfzeile bleibt stehen. */
+      /** `lg`: schmale, hohe Ansicht; wächst mit dem Inhalt, scrollt erst darüber, Kopfzeile bleibt stehen. */
       size?: 'md' | 'lg'
     }>(),
     { closeLabel: undefined, size: 'md' },
@@ -146,9 +146,8 @@
   }
 
   .ui-dialog--lg {
-    width: min(960px, 100%);
-    height: calc(100vh - 2 * var(--ds-space-4));
-    max-height: 760px;
+    width: min(560px, 100%);
+    max-height: calc(100vh - 2 * var(--ds-space-4));
     overflow: hidden;
   }
 

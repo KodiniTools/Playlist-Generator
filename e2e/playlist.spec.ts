@@ -345,6 +345,8 @@ test('schreibt relative Pfade und Basis-URL für einen gezogenen Ordner', async 
   await expect
     .poll(() => preview(page).allTextContents())
     .toEqual(expect.arrayContaining(['CD1/a song.wav', 'CD2/b-song.wav']))
+  // Die Hinweise zum Format sind standardmäßig eingeklappt.
+  await page.getByText('Hinweise zum Format').click()
   await expect(page.getByText('Pfade beginnen beim gemeinsamen Ordner')).toBeVisible()
 
   await page
