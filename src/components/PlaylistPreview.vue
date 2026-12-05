@@ -12,9 +12,15 @@
     </template>
 
     <div class="playlist-preview__body">
-      <p class="playlist-preview__format-desc" aria-live="polite">
-        {{ t(`format_desc_${localFormat}`) }}
-      </p>
+      <details class="playlist-preview__notes">
+        <summary class="playlist-preview__notes-summary">{{ t('preview_notes') }}</summary>
+        <div class="playlist-preview__notes-body">
+          <p class="playlist-preview__format-desc" aria-live="polite">
+            {{ t(`format_desc_${localFormat}`) }}
+          </p>
+          <UiCallout v-if="pathNotice" type="info">{{ t(pathNotice) }}</UiCallout>
+        </div>
+      </details>
 
       <div v-if="usesPaths" class="tw:flex tw:flex-wrap tw:items-end tw:gap-4">
         <div class="tw:flex tw:flex-col tw:gap-1">
@@ -39,8 +45,6 @@
           @update:model-value="(value) => emit('update:basePath', value)"
         />
       </div>
-
-      <UiCallout v-if="pathNotice" type="info">{{ t(pathNotice) }}</UiCallout>
 
       <div class="playlist-preview__code">
         <div class="playlist-preview__code-header">
@@ -362,6 +366,52 @@
     display: flex;
     flex-direction: column;
     gap: var(--ds-space-3);
+  }
+
+  .playlist-preview__notes-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    min-height: var(--ds-control-sm);
+    cursor: pointer;
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text-2);
+    list-style: none;
+  }
+
+  .playlist-preview__notes-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .playlist-preview__notes-summary::before {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--ds-duration);
+  }
+
+  .playlist-preview__notes[open] > .playlist-preview__notes-summary::before {
+    transform: rotate(45deg);
+  }
+
+  .playlist-preview__notes-summary:hover {
+    color: var(--ds-text);
+  }
+
+  .playlist-preview__notes-summary:focus-visible {
+    border-radius: var(--ds-radius-sm);
+    box-shadow: var(--ds-focus-ring);
+    outline: none;
+  }
+
+  .playlist-preview__notes-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-3);
+    padding-top: var(--ds-space-2);
   }
 
   .playlist-preview__format-desc {

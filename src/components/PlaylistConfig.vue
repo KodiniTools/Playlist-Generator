@@ -88,6 +88,7 @@
         :is-playing="isPlaying"
         :labels="listLabels"
         :locale="locale"
+        max-height="min(60vh, 540px)"
         @update:selected-index="handleSelectFile"
         @update:checked="handleCheckedChange"
         @play="handlePlayFile"

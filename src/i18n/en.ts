@@ -140,6 +140,7 @@ const en: Record<TranslationKey, string> = {
   label_name: 'Name playlist',
   placeholder_name: 'Enter a name...',
   preview_title: 'Preview & Save',
+  preview_notes: 'Notes on the format',
   label_format: 'Preview Format',
   format_youtube: 'YouTube chapters',
   format_markdown: 'Markdown (Discord, Reddit)',

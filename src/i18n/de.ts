@@ -145,6 +145,7 @@ const de = {
   label_name: 'Wiedergabeliste benennen',
   placeholder_name: 'Geben Sie einen Namen ein...',
   preview_title: 'Vorschau & Speichern',
+  preview_notes: 'Hinweise zum Format',
   label_format: 'Vorschau-Format',
   format_youtube: 'YouTube-Kapitel',
   format_markdown: 'Markdown (Discord, Reddit)',
