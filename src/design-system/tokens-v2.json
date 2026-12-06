@@ -196,6 +196,24 @@
         "$description": "Warn- und Löschfarbe auf der Konsole",
         "$extensions": { "css": "--ds-console-danger" }
       },
+      "consoleShade": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.35)",
+        "$description": "Vertiefte Fläche in der Konsole (Zähler, Segmente, Schalter-Spur)",
+        "$extensions": { "css": "--ds-console-shade" }
+      },
+      "consoleLine": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.1)",
+        "$description": "Feine Trennlinien in der Konsole",
+        "$extensions": { "css": "--ds-console-line" }
+      },
+      "consoleHover": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.05)",
+        "$description": "Hover-Fläche für Zeilen in der Konsole",
+        "$extensions": { "css": "--ds-console-hover" }
+      },
       "success": {
         "$type": "color",
         "$value": "#5fcf8a",
@@ -338,75 +356,93 @@
       },
       "consoleEdge": {
         "$type": "color",
-        "$value": "#5a6577",
+        "$value": "#b8b0a0",
         "$description": "Rahmen der Konsole (Playlist-Generator-App), mind. 3:1 zur Konsolenfläche",
         "$extensions": { "css": "--ds-console-edge" }
       },
       "consolePanel": {
         "$type": "color",
-        "$value": "#1d2025",
+        "$value": "#ffffff",
         "$description": "Feste Konsolenfläche (Mittelton des Verlaufs), Spalt des Fokus-Rings",
         "$extensions": { "css": "--ds-console-panel" }
       },
       "consoleLcd": {
         "$type": "color",
-        "$value": "#151a22",
+        "$value": "#f4f2ec",
         "$description": "Anzeige (Dateiliste, Codefenster) der Konsole",
         "$extensions": { "css": "--ds-console-lcd" }
       },
       "consoleKey": {
         "$type": "color",
-        "$value": "#2a2c31",
+        "$value": "#f0eee8",
         "$description": "Tasten der Konsole (Hintergrund, aktiv)",
         "$extensions": { "css": "--ds-console-key" }
       },
       "consoleKeyHover": {
         "$type": "color",
-        "$value": "#33363c",
+        "$value": "#e8e5dd",
         "$description": "Tasten der Konsole :hover",
         "$extensions": { "css": "--ds-console-key-hover" }
       },
       "consoleText": {
         "$type": "color",
-        "$value": "#eef1f5",
+        "$value": "#14213a",
         "$description": "Text auf der Konsole",
         "$extensions": { "css": "--ds-console-text" }
       },
       "consoleMuted": {
         "$type": "color",
-        "$value": "#a3acb9",
+        "$value": "#3d475b",
         "$description": "Zweittext auf der Konsole",
         "$extensions": { "css": "--ds-console-muted" }
       },
       "consoleGold": {
         "$type": "color",
-        "$value": "#e9c27c",
+        "$value": "#6f4a12",
         "$description": "Gold für Text, Linien und Auswahl auf der Konsole",
         "$extensions": { "css": "--ds-console-gold" }
       },
       "consoleGoldSoft": {
         "$type": "color",
-        "$value": "rgba(233, 194, 124, 0.12)",
+        "$value": "rgba(111, 74, 18, 0.12)",
         "$description": "Goldene Tönung für aktive Auswahl auf der Konsole",
         "$extensions": { "css": "--ds-console-gold-soft" }
       },
       "consoleBtnEdge": {
         "$type": "color",
-        "$value": "#7b8494",
+        "$value": "#8a8170",
         "$description": "Rahmen von Tasten und Feldern auf der Konsole, mind. 3:1",
         "$extensions": { "css": "--ds-console-btn-edge" }
       },
       "consoleFocus": {
         "$type": "color",
-        "$value": "#69dce8",
+        "$value": "#0b4a8c",
         "$description": "Fokus-Ring auf der Konsole",
         "$extensions": { "css": "--ds-console-focus" }
       },
       "consoleDanger": {
         "$type": "color",
-        "$value": "#fca5a5",
+        "$value": "#922626",
         "$description": "Warn- und Löschfarbe auf der Konsole",
         "$extensions": { "css": "--ds-console-danger" }
+      },
+      "consoleShade": {
+        "$type": "color",
+        "$value": "rgba(20, 33, 58, 0.06)",
+        "$description": "Vertiefte Fläche in der Konsole (Zähler, Segmente, Schalter-Spur)",
+        "$extensions": { "css": "--ds-console-shade" }
+      },
+      "consoleLine": {
+        "$type": "color",
+        "$value": "rgba(20, 33, 58, 0.12)",
+        "$description": "Feine Trennlinien in der Konsole",
+        "$extensions": { "css": "--ds-console-line" }
+      },
+      "consoleHover": {
+        "$type": "color",
+        "$value": "rgba(20, 33, 58, 0.06)",
+        "$description": "Hover-Fläche für Zeilen in der Konsole",
+        "$extensions": { "css": "--ds-console-hover" }
       },
       "success": {
         "$type": "color",
@@ -543,25 +579,25 @@
       },
       "consoleBg": {
         "$type": "gradient",
-        "$value": "linear-gradient(180deg, #23262d, #16181d)",
+        "$value": "linear-gradient(180deg, #ffffff, #f3f1ea)",
         "$description": "Konsolenfläche (Playlist-Generator-App)",
         "$extensions": { "css": "--ds-console-bg" }
       },
       "consoleBtn": {
         "$type": "gradient",
-        "$value": "linear-gradient(180deg, #3c3f46, #2a2c31)",
+        "$value": "linear-gradient(180deg, #ffffff, #ece9e1)",
         "$description": "Tasten der Konsole",
         "$extensions": { "css": "--ds-console-btn" }
       },
       "consoleBtnHover": {
         "$type": "gradient",
-        "$value": "linear-gradient(180deg, #474b53, #33363c)",
+        "$value": "linear-gradient(180deg, #f7f5ef, #e4e0d6)",
         "$description": "Tasten der Konsole :hover",
         "$extensions": { "css": "--ds-console-btn-hover" }
       },
       "consoleLcdGrid": {
         "$type": "gradient",
-        "$value": "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%), repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%)",
+        "$value": "repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 11.11%), repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 25%)",
         "$description": "Raster der Anzeige",
         "$extensions": { "css": "--ds-console-lcd-grid" }
       }

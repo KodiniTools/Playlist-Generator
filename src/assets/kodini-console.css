@@ -10,7 +10,7 @@
    ohne .app-page, sie ändern sich nicht.
 
    - Farben, Verläufe und Raster kommen aus den --ds-console-* Tokens
-     (tokens-v2.css). Die Konsole bleibt in Hell und Dunkel dunkel; in den
+     (tokens-v2.css). Die Konsole ist im Dunkel-Theme dunkel und im Hell-Theme hell; in den
      Kontrast-Themes (tokens-contrast.css) wird sie flach mit weißen Rahmen.
    - Konsolen-Bereiche legen die bekannten Tokens (--ds-text, --ds-surface-*,
      --ds-border, --ds-accent, --ds-focus-ring …) auf die Konsolenfarben. So
@@ -101,7 +101,7 @@ body .app-page .playlist-config .ui-panel__title {
 }
 
 body .app-page .playlist-config .ui-panel__count {
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--ds-console-shade);
   color: var(--ds-console-gold);
 }
 
@@ -178,11 +178,11 @@ body .app-page .playlist-config .ui-file-list__rows {
 
 body .app-page .playlist-config .ui-file-list__row {
   height: var(--ds-control-md);
-  border-bottom-color: rgba(255, 255, 255, 0.07);
+  border-bottom-color: var(--ds-console-line);
 }
 
 body .app-page .playlist-config .ui-file-list__row:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--ds-console-hover);
 }
 
 body .app-page .playlist-config .ui-file-list__row--selected,
@@ -201,7 +201,7 @@ body .app-page .playlist-config .ui-file-list__name {
 }
 
 body .app-page .playlist-config .ui-file-list__chip {
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--ds-console-line);
   color: var(--ds-console-muted);
 }
 
@@ -227,7 +227,7 @@ body .app-page .playlist-config .ui-button--ghost:hover:not(:disabled) {
 
 body .app-page .playlist-config .ui-segmented {
   border-color: var(--ds-console-btn-edge);
-  background: rgba(0, 0, 0, 0.28);
+  background: var(--ds-console-shade);
 }
 
 body .app-page .playlist-config .ui-segmented__option--active {
@@ -255,7 +255,7 @@ body .app-page .playlist-config .ui-field__input::placeholder {
 
 body .app-page .playlist-config .ui-switch__track {
   border: var(--ds-border-width) solid var(--ds-console-btn-edge);
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--ds-console-shade);
 }
 
 body .app-page .playlist-config .ui-switch__track--on {
@@ -271,7 +271,7 @@ body .app-page .playlist-preview__code {
 }
 
 body .app-page .playlist-preview__code-header {
-  border-bottom-color: rgba(255, 255, 255, 0.1);
+  border-bottom-color: var(--ds-console-line);
   background: none;
 }
 
@@ -312,7 +312,7 @@ body .app-page .player__queue-header {
 }
 
 body .app-page .player__queue-item:not(.player__queue-item--active):hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--ds-console-hover);
 }
 
 /* === Kontrast-Themes: Primär-Buttons bekommen einen weißen Rahmen === */
