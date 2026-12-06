@@ -114,3 +114,37 @@ describe('Konsole in den Kontrast-Themes', () => {
     },
   )
 })
+
+describe.each([
+  ['Dunkel', root],
+  ['Hell (.light-theme)', parseBlock(v2Css, '.light-theme', 'tokens-v2.css')],
+  ['Hell (data-theme)', parseBlock(v2Css, ":root[data-theme='light']", 'tokens-v2.css')],
+])('Konsole im Theme %s', (_name, tokens) => {
+  const AA = 4.5
+  const grounds = [
+    '--ds-console-panel',
+    '--ds-console-lcd',
+    '--ds-console-key',
+    '--ds-console-key-hover',
+  ]
+
+  it.each(['--ds-console-text', '--ds-console-muted', '--ds-console-gold', '--ds-console-danger'])(
+    '%s erreicht mindestens 4,5:1 auf Panel, Anzeige und Tasten',
+    (token) => {
+      for (const ground of grounds) {
+        expect(contrastRatio(hex(tokens, token), hex(tokens, ground))).toBeGreaterThanOrEqual(AA)
+      }
+    },
+  )
+
+  it.each(['--ds-console-btn-edge', '--ds-console-focus'])(
+    '%s erreicht mindestens 3:1 auf Panel, Anzeige und Tasten',
+    (token) => {
+      for (const ground of grounds) {
+        expect(contrastRatio(hex(tokens, token), hex(tokens, ground))).toBeGreaterThanOrEqual(
+          GRAPHIC,
+        )
+      }
+    },
+  )
+})

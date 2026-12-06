@@ -65,7 +65,7 @@
   --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
 
-  /* Konsole der App (bleibt in Hell und Dunkel dunkel); Kontrast-Themes überschreiben sie flach */
+  /* Konsole der App: dunkel im Dunkel-Theme, hell im Hell-Theme; Kontrast-Themes überschreiben sie flach */
   --ds-console-edge: #5a6577;
   --ds-console-panel: #1d2025;
   --ds-console-lcd: #151a22;
@@ -84,6 +84,9 @@
   --ds-console-lcd-grid:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%);
+  --ds-console-shade: rgba(0, 0, 0, 0.35);
+  --ds-console-line: rgba(255, 255, 255, 0.1);
+  --ds-console-hover: rgba(255, 255, 255, 0.05);
 
   /* === Typografie === */
   --ds-font-sans: 'Supreme', sans-serif;
@@ -197,25 +200,28 @@
   --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
 
-  /* Konsole der App (bleibt in Hell und Dunkel dunkel); Kontrast-Themes überschreiben sie flach */
-  --ds-console-edge: #5a6577;
-  --ds-console-panel: #1d2025;
-  --ds-console-lcd: #151a22;
-  --ds-console-key: #2a2c31;
-  --ds-console-key-hover: #33363c;
-  --ds-console-text: #eef1f5;
-  --ds-console-muted: #a3acb9;
-  --ds-console-gold: #e9c27c;
-  --ds-console-gold-soft: rgba(233, 194, 124, 0.12);
-  --ds-console-btn-edge: #7b8494;
-  --ds-console-focus: #69dce8;
-  --ds-console-danger: #fca5a5;
-  --ds-console-bg: linear-gradient(180deg, #23262d, #16181d);
-  --ds-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
-  --ds-console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  /* Konsole der App: dunkel im Dunkel-Theme, hell im Hell-Theme; Kontrast-Themes überschreiben sie flach */
+  --ds-console-edge: #b8b0a0;
+  --ds-console-panel: #ffffff;
+  --ds-console-lcd: #f4f2ec;
+  --ds-console-key: #f0eee8;
+  --ds-console-key-hover: #e8e5dd;
+  --ds-console-text: #14213a;
+  --ds-console-muted: #3d475b;
+  --ds-console-gold: #6f4a12;
+  --ds-console-gold-soft: rgba(111, 74, 18, 0.12);
+  --ds-console-btn-edge: #8a8170;
+  --ds-console-focus: #0b4a8c;
+  --ds-console-danger: #922626;
+  --ds-console-bg: linear-gradient(180deg, #ffffff, #f3f1ea);
+  --ds-console-btn: linear-gradient(180deg, #ffffff, #ece9e1);
+  --ds-console-btn-hover: linear-gradient(180deg, #f7f5ef, #e4e0d6);
   --ds-console-lcd-grid:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%);
+    repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 25%);
+  --ds-console-shade: rgba(20, 33, 58, 0.06);
+  --ds-console-line: rgba(20, 33, 58, 0.12);
+  --ds-console-hover: rgba(20, 33, 58, 0.06);
 }
 
 /* === Light (SSI-Partials, spiegelt .light-theme vollständig) === */
@@ -263,23 +269,26 @@
   --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
 
-  /* Konsole der App (bleibt in Hell und Dunkel dunkel); Kontrast-Themes überschreiben sie flach */
-  --ds-console-edge: #5a6577;
-  --ds-console-panel: #1d2025;
-  --ds-console-lcd: #151a22;
-  --ds-console-key: #2a2c31;
-  --ds-console-key-hover: #33363c;
-  --ds-console-text: #eef1f5;
-  --ds-console-muted: #a3acb9;
-  --ds-console-gold: #e9c27c;
-  --ds-console-gold-soft: rgba(233, 194, 124, 0.12);
-  --ds-console-btn-edge: #7b8494;
-  --ds-console-focus: #69dce8;
-  --ds-console-danger: #fca5a5;
-  --ds-console-bg: linear-gradient(180deg, #23262d, #16181d);
-  --ds-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
-  --ds-console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  /* Konsole der App: dunkel im Dunkel-Theme, hell im Hell-Theme; Kontrast-Themes überschreiben sie flach */
+  --ds-console-edge: #b8b0a0;
+  --ds-console-panel: #ffffff;
+  --ds-console-lcd: #f4f2ec;
+  --ds-console-key: #f0eee8;
+  --ds-console-key-hover: #e8e5dd;
+  --ds-console-text: #14213a;
+  --ds-console-muted: #3d475b;
+  --ds-console-gold: #6f4a12;
+  --ds-console-gold-soft: rgba(111, 74, 18, 0.12);
+  --ds-console-btn-edge: #8a8170;
+  --ds-console-focus: #0b4a8c;
+  --ds-console-danger: #922626;
+  --ds-console-bg: linear-gradient(180deg, #ffffff, #f3f1ea);
+  --ds-console-btn: linear-gradient(180deg, #ffffff, #ece9e1);
+  --ds-console-btn-hover: linear-gradient(180deg, #f7f5ef, #e4e0d6);
   --ds-console-lcd-grid:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%);
+    repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 25%);
+  --ds-console-shade: rgba(20, 33, 58, 0.06);
+  --ds-console-line: rgba(20, 33, 58, 0.12);
+  --ds-console-hover: rgba(20, 33, 58, 0.06);
 }
