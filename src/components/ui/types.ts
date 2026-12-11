@@ -16,6 +16,8 @@ export interface SegmentedOption {
   value: string
   label: string
   disabled?: boolean
+  /** Optionaler Hinweis als Tooltip (title). */
+  title?: string
 }
 
 export type SelectOption = SegmentedOption
