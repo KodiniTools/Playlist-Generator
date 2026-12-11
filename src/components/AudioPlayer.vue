@@ -6,11 +6,13 @@
       <PlayerTransport
         :is-playing="isPlaying"
         :repeat-mode="repeatMode"
+        :shuffle="shuffle"
         @previous="previous"
         @stop="stop"
         @toggle-play="handlePlay"
         @next="next"
         @cycle-repeat="cycleRepeatMode"
+        @toggle-shuffle="toggleShuffle"
       />
 
       <PlayerSeekBar
@@ -62,10 +64,12 @@
       <PlayerQueue
         v-if="showQueue"
         id="player-queue"
-        :tracks="playlist"
+        :tracks="queue"
         :current-index="currentTrackIndex"
         :is-playing="isPlaying"
+        :shuffled="shuffle"
         @play="play"
+        @apply-order="applyOrder"
         @close="showQueue = false"
       />
     </Transition>
@@ -102,6 +106,8 @@
   // Hält die Markierung in der Dateiliste synchron zum laufenden Titel.
   const emit = defineEmits<{
     'update:selectedIndex': [index: number]
+    /** Zufallsreihenfolge des Players soll die Reihenfolge der Playliste werden. */
+    'apply-order': [order: File[]]
   }>()
 
   const { t } = useTranslation()
@@ -118,7 +124,9 @@
     volume,
     isMuted,
     repeatMode,
+    shuffle,
     playlist,
+    queue,
     play,
     cue,
     pause,
@@ -129,6 +137,7 @@
     setVolume,
     toggleMute,
     cycleRepeatMode,
+    toggleShuffle,
     formatTime,
   } = useAudioPlayer(filesRef)
 
@@ -164,7 +173,8 @@
     } else if (currentTrackIndex.value >= 0) {
       play()
     } else {
-      play(hasSelection ? selected : 0)
+      // Ohne Markierung: erster Titel der Abspielreihenfolge (bei Zufall gemischt).
+      play(hasSelection ? selected : undefined)
     }
 
     selectionChanged.value = false
@@ -206,6 +216,16 @@
       if (length === 0) showQueue.value = false
     },
   )
+
+  // Übernimmt die Zufallsfolge; danach gilt wieder die (nun gleiche) Playliste.
+  const applyOrder = () => {
+    emit(
+      'apply-order',
+      queue.value.map((track) => track.file),
+    )
+    if (shuffle.value) toggleShuffle()
+    toast.success(t.value('player_order_applied'))
+  }
 
   const toggleQueue = () => {
     showQueue.value = !showQueue.value

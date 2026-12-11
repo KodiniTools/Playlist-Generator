@@ -36,7 +36,10 @@ vi.mock('../../composables/useAudioPlayer', async () => {
     volume,
     isMuted,
     repeatMode,
+    shuffle: ref(false),
     playlist,
+    queue: playlist,
+    toggleShuffle: vi.fn(),
     play: vi.fn((index?: number) => {
       if (typeof index === 'number') currentTrackIndex.value = index
       else if (currentTrackIndex.value === -1) currentTrackIndex.value = 0
@@ -95,6 +98,8 @@ describe('AudioPlayer', () => {
     player.currentTime.value = 0
     player.duration.value = 0
     player.repeatMode.value = 'off'
+    player.shuffle.value = false
+    vi.mocked(player.toggleShuffle).mockClear()
     for (const fn of [player.play, player.pause, player.seek, player.setVolume, player.next]) {
       vi.mocked(fn).mockClear()
     }
@@ -175,6 +180,21 @@ describe('AudioPlayer', () => {
     expect(items.at(0)?.find('.player__queue-playing').exists()).toBe(true)
     await items.at(2)?.trigger('click')
     expect(player.play).toHaveBeenCalledWith(2)
+  })
+
+  it('schaltet Zufall und übernimmt die Abspielreihenfolge in die Playliste', async () => {
+    const wrapper = mountPlayer()
+    await wrapper.get('.player__shuffle').trigger('click')
+    expect(player.toggleShuffle).toHaveBeenCalledTimes(1)
+
+    await wrapper.get('.player__queue-toggle').trigger('click')
+    expect(wrapper.find('.player__queue-apply').exists()).toBe(false)
+    player.shuffle.value = true
+    await nextTick()
+    await wrapper.get('.player__queue-apply').trigger('click')
+    expect(wrapper.emitted('apply-order')).toEqual([[files]])
+    expect(player.toggleShuffle).toHaveBeenCalledTimes(2)
+    expect(toasts.value.at(-1)?.message).toBe('Reihenfolge in die Playliste übernommen')
   })
 
   it('stellt playTrack für die Dateiliste bereit', () => {

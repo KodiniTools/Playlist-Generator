@@ -75,4 +75,32 @@ describe('playlist store – Zufällig', () => {
       expect(order.some((artist, i) => i > 0 && artist === order[i - 1])).toBe(false)
     }
   })
+
+  it('übernimmt eine Player-Reihenfolge als manuelle Sortierung (rückgängig machbar)', () => {
+    const store = usePlaylistStore()
+    store.addFiles(files('t', 4))
+    const original = store.files.slice()
+    const order = [original[2]!, original[0]!, original[3]!, original[1]!]
+
+    expect(store.applyOrder(order)).toBe(true)
+    expect(names(store.files)).toEqual(names(order))
+    expect(store.sortOption).toBe('manual')
+    expect(store.playlistContent.split('\n').filter((l) => l.endsWith('.mp3'))).toEqual(
+      names(order),
+    )
+
+    store.undo()
+    expect(store.files).toEqual(original)
+    expect(store.sortOption).toBe('alphabetical')
+  })
+
+  it('lehnt Reihenfolgen ab, die nicht genau die Dateien der Liste enthalten', () => {
+    const store = usePlaylistStore()
+    store.addFiles(files('t', 3))
+    const [a, b, c] = store.files
+    expect(store.applyOrder([a!, b!])).toBe(false)
+    expect(store.applyOrder([a!, a!, b!])).toBe(false)
+    expect(store.applyOrder([a!, b!, new File(['x'], 'x.mp3')])).toBe(false)
+    expect(store.files).toEqual([a, b, c])
+  })
 })

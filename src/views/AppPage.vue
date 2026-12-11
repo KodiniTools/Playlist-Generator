@@ -65,6 +65,7 @@
       :files="files"
       :selected-index="selectedFileIndex"
       @update:selected-index="selectedFileIndex = $event"
+      @apply-order="applyOrder"
     />
 
     <TextEditorHandoffDialog
@@ -120,6 +121,7 @@
     removeFile,
     moveFile,
     applySortOption,
+    applyOrder,
     setPlaylistName,
     setOutputFormat,
     setReplaceMode,

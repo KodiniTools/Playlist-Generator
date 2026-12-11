@@ -64,6 +64,7 @@ export function usePlaylist() {
     moveFile: store.moveFile,
     sortFiles: store.sortFiles,
     applySortOption: store.applySortOption,
+    applyOrder: store.applyOrder,
     setPlaylistName: store.setPlaylistName,
     setOutputFormat: store.setOutputFormat,
     setReplaceMode: store.setReplaceMode,
