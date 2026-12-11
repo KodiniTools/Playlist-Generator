@@ -9,10 +9,11 @@
       class="ui-segmented__option"
       :class="{ 'ui-segmented__option--active': option.value === model }"
       :data-value="option.value"
+      :title="option.title"
       :aria-checked="option.value === model"
       :tabindex="index === activeIndex ? 0 : -1"
       :disabled="option.disabled"
-      @click="select(index)"
+      @click="select(index, true)"
       @keydown="onKeydown($event, index)"
     >
       {{ option.label }}
@@ -39,6 +40,11 @@
 
   const model = defineModel<string>({ required: true })
 
+  const emit = defineEmits<{
+    /** Die bereits gewählte Option wurde erneut aktiviert (z. B. „neu mischen“). */
+    reselect: [value: string]
+  }>()
+
   const buttons = ref<HTMLButtonElement[]>([])
 
   function setButtonRef(el: unknown, index: number) {
@@ -50,10 +56,13 @@
     return index === -1 ? 0 : index
   })
 
-  function select(index: number) {
+  function select(index: number, fromClick = false) {
     const option = props.options[index]
     if (!option || option.disabled) return
-    model.value = option.value
+    // Nur ein Klick (auch Enter/Leertaste) zählt als erneutes Wählen, Pfeiltasten nicht.
+    if (option.value === model.value) {
+      if (fromClick) emit('reselect', option.value)
+    } else model.value = option.value
     buttons.value[index]?.focus()
   }
 

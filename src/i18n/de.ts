@@ -141,6 +141,7 @@ const de = {
   error_target_length: 'Bitte eine ganze Zahl von 1 bis 1440 eingeben.',
   error_target_none: 'Kein Titel ist kurz genug für diese Länge.',
   sort_random: 'Zufällig',
+  title_sort_reshuffle: 'Erneut klicken, um neu zu mischen',
   sort_manual: 'Manuell',
   label_name: 'Wiedergabeliste benennen',
   placeholder_name: 'Geben Sie einen Namen ein...',

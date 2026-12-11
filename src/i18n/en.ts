@@ -136,6 +136,7 @@ const en: Record<TranslationKey, string> = {
   error_target_length: 'Please enter a whole number from 1 to 1440.',
   error_target_none: 'No track is short enough for this length.',
   sort_random: 'Random',
+  title_sort_reshuffle: 'Click again to reshuffle',
   sort_manual: 'Manual',
   label_name: 'Name playlist',
   placeholder_name: 'Enter a name...',

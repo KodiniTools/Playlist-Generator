@@ -12,6 +12,7 @@ import { useDurations } from '../composables/useDurations'
 import { useTrackTags } from '../composables/useTrackTags'
 import { compareByArtist } from '../utils/audioTags'
 import { pickForTarget, type FillMode } from '../utils/targetLength'
+import { insertRandomly, spreadShuffle } from '../utils/shuffle'
 import { estimateSeconds } from '../components/ui/fileListFormat'
 import { probeAudio } from '../utils/probeAudio'
 import { formatPlaylist } from '../utils/playlistFormats'
@@ -298,8 +299,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
 
     history.record('files_added')
     files.value = [...files.value, ...newFiles]
-    sortFiles()
-    generatePlaylist()
+    arrangeAdded(newFiles)
     return { added: newFiles.length, skipped }
   }
 
@@ -358,12 +358,30 @@ export const usePlaylistStore = defineStore('playlist', () => {
         compareByArtist({ name: a.name, tags: getTags(a) }, { name: b.name, tags: getTags(b) }),
       )
     } else if (option === 'random') {
-      for (let i = files.value.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1))
-        ;[files.value[i], files.value[j]] = [files.value[j]!, files.value[i]!]
-      }
+      // Titel desselben Interpreten möglichst nicht direkt hintereinander.
+      files.value = spreadShuffle(files.value, artistKey)
     }
     generatePlaylist()
+  }
+
+  /** Interpret aus den Tags als Vergleichsschlüssel; ohne Tag `null`. */
+  const artistKey = (file: File): string | null =>
+    getTags(file)?.artist?.trim().toLocaleLowerCase() || null
+
+  /**
+   * Ordnet neu hinzugekommene Dateien ein. Bei „Zufällig“ landen sie an
+   * zufälligen Stellen und die bisherige Reihenfolge bleibt; sonst wird wie
+   * gewohnt die ganze Liste sortiert.
+   */
+  const arrangeAdded = (added: readonly File[]) => {
+    const addedSet = new Set(added)
+    const existing = files.value.filter((file) => !addedSet.has(file))
+    if (sortOption.value === 'random' && existing.length > 0) {
+      files.value = insertRandomly(existing, added)
+      generatePlaylist()
+      return
+    }
+    sortFiles()
   }
 
   /** User picked a sort option: one undoable step for option + resulting order. */
@@ -405,6 +423,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
 
   const handleSharedFiles = async (sharedRecords: SharedFileRecord[]) => {
     let processed = 0
+    const added: File[] = []
 
     for (const record of sharedRecords) {
       const blob =
@@ -428,6 +447,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
           // All shared files of one import form a single undo step.
           if (processed === 0) history.record('files_added')
           files.value = [...files.value, file]
+          added.push(file)
           if (duration !== null) setDuration(file.name, duration)
           processed++
         }
@@ -436,10 +456,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
       }
     }
 
-    if (processed > 0) {
-      sortFiles()
-      generatePlaylist()
-    }
+    if (processed > 0) arrangeAdded(added)
 
     return { processed }
   }

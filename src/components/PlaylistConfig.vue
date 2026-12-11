@@ -102,6 +102,7 @@
             :label="t('label_sort')"
             size="sm"
             @update:model-value="handleSortClick"
+            @reselect="handleSortReselect"
           />
           <UiButton
             variant="ghost"
@@ -268,7 +269,11 @@
     { value: 'alphabetical', label: t.value('sort_alpha') },
     { value: 'date', label: t.value('sort_date') },
     { value: 'artist', label: t.value('sort_artist') },
-    { value: 'random', label: t.value('sort_random') },
+    {
+      value: 'random',
+      label: t.value('sort_random'),
+      title: props.sortOption === 'random' ? t.value('title_sort_reshuffle') : undefined,
+    },
     { value: 'manual', label: t.value('sort_manual') },
   ])
 
@@ -303,6 +308,10 @@
 
   // Die AppPage wendet die Option an und sortiert in einem (rückgängig machbaren) Schritt.
   const handleSortClick = (value: string) => emit('update:sortOption', value as SortOption)
+  // Erneuter Klick auf „Zufällig“ mischt neu; andere Sortierungen bleiben gleich.
+  const handleSortReselect = (value: string) => {
+    if (value === 'random') emit('update:sortOption', 'random')
+  }
   // --- Dateien hinzufügen --------------------------------------------------------
 
   const fileInputRef = ref<HTMLInputElement | null>(null)

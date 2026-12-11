@@ -59,4 +59,16 @@ describe('UiSegmentedControl', () => {
     await wrapper.get('[data-value="alpha"]').trigger('keydown', { key: 'Enter' })
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   })
+
+  it('meldet einen erneuten Klick auf die gewählte Option als reselect, Pfeiltasten nicht', async () => {
+    const wrapper = mountControl('date')
+    await wrapper.get('[data-value="date"]').trigger('click')
+    expect(wrapper.emitted('reselect')).toEqual([['date']])
+    expect(emittedValues(wrapper)).toEqual([])
+
+    await wrapper.get('[data-value="alpha"]').trigger('keydown', { key: 'Home' })
+    await wrapper.setProps({ modelValue: 'alpha' })
+    await wrapper.get('[data-value="alpha"]').trigger('keydown', { key: 'Home' })
+    expect(wrapper.emitted('reselect')).toEqual([['date']])
+  })
 })
