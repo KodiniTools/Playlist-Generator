@@ -1,5 +1,7 @@
 import { ref, watch, onUnmounted, computed, type Ref } from 'vue'
 import { useDurations } from './useDurations'
+import { useTrackTags } from './useTrackTags'
+import { insertRandomly, spreadShuffle } from '../utils/shuffle'
 
 export type RepeatMode = 'off' | 'all' | 'one'
 
@@ -14,6 +16,7 @@ export interface PlayerTrack {
 /** Ein <audio>-Element je Aufruf, kein Singleton. */
 export function useAudioPlayer(filesRef: Ref<File[]>) {
   const { setDuration } = useDurations()
+  const { getTags } = useTrackTags()
   const audio = new Audio()
   const objectUrls = new Map<string, string>() // file name -> blob URL
 
@@ -27,6 +30,9 @@ export function useAudioPlayer(filesRef: Ref<File[]>) {
   const isMuted = ref(false)
   // Repeat mode: 'off' (stop at end) | 'all' (loop playlist) | 'one' (loop track)
   const repeatMode = ref<RepeatMode>('off')
+  // Zufallswiedergabe: mischt nur die Abspielreihenfolge, die Playliste bleibt.
+  const shuffle = ref(false)
+  const shuffledFiles = ref<File[]>([])
 
   // Ordered playlist derived from files
   const playlist = computed<PlayerTrack[]>(() =>
@@ -37,6 +43,34 @@ export function useAudioPlayer(filesRef: Ref<File[]>) {
       file,
     })),
   )
+
+  /** Abspielreihenfolge: bei Zufall gemischt, sonst wie die Playliste. */
+  const queue = computed<PlayerTrack[]>(() => {
+    if (!shuffle.value) return playlist.value
+    const byFile = new Map(playlist.value.map((track) => [track.file, track]))
+    return shuffledFiles.value.flatMap((file) => byFile.get(file) ?? [])
+  })
+
+  const artistKey = (file: File) => getTags(file)?.artist?.trim().toLocaleLowerCase() || null
+
+  /** Neue Zufallsfolge; `first` (der laufende Titel) bleibt vorn. */
+  const reshuffle = (first?: File) => {
+    const rest = filesRef.value.filter((file) => file !== first)
+    const mixed = spreadShuffle(rest, artistKey)
+    shuffledFiles.value = first ? [first, ...mixed] : mixed
+  }
+
+  const toggleShuffle = () => {
+    shuffle.value = !shuffle.value
+    if (shuffle.value) reshuffle(filesRef.value[currentTrackIndex.value])
+    else shuffledFiles.value = []
+  }
+
+  /** Position des laufenden Titels in der Abspielreihenfolge (-1 = keiner). */
+  const queuePosition = () => {
+    const file = filesRef.value[currentTrackIndex.value]
+    return file ? queue.value.findIndex((track) => track.file === file) : -1
+  }
 
   const currentTrack = computed<PlayerTrack | null>(() => {
     if (currentTrackIndex.value >= 0 && currentTrackIndex.value < playlist.value.length) {
@@ -81,7 +115,7 @@ export function useAudioPlayer(filesRef: Ref<File[]>) {
     if (typeof index === 'number') {
       if (!loadTrack(index)) return
     } else if (currentTrackIndex.value === -1 && filesRef.value.length > 0) {
-      if (!loadTrack(0)) return
+      if (!loadTrack(queue.value[0]?.index ?? 0)) return
     }
 
     audio
@@ -119,8 +153,17 @@ export function useAudioPlayer(filesRef: Ref<File[]>) {
 
   const next = () => {
     if (filesRef.value.length === 0) return
-    const nextIndex = (currentTrackIndex.value + 1) % filesRef.value.length
-    play(nextIndex)
+    const position = queuePosition()
+    if (shuffle.value && position >= queue.value.length - 1) {
+      // Neue Runde: neu mischen, damit nicht dieselbe Folge wiederkommt. Der eben
+      // gespielte Titel kommt dabei nicht direkt noch einmal (wenn es andere gibt).
+      const last = filesRef.value[currentTrackIndex.value]
+      reshuffle()
+      const order = shuffledFiles.value
+      if (order.length > 1 && order[0] === last) order.push(order.shift()!)
+    }
+    const target = queue.value[(position + 1) % queue.value.length]
+    if (target) play(target.index)
   }
 
   const previous = () => {
@@ -130,9 +173,9 @@ export function useAudioPlayer(filesRef: Ref<File[]>) {
       audio.currentTime = 0
       return
     }
-    const prevIndex =
-      currentTrackIndex.value <= 0 ? filesRef.value.length - 1 : currentTrackIndex.value - 1
-    play(prevIndex)
+    const position = queuePosition()
+    const target = queue.value[position <= 0 ? queue.value.length - 1 : position - 1]
+    if (target) play(target.index)
   }
 
   // Cycle the repeat mode: off → all → one → off
@@ -188,7 +231,7 @@ export function useAudioPlayer(filesRef: Ref<File[]>) {
       return
     }
     // No repeat: stop when the last track finishes instead of wrapping around.
-    const isLastTrack = currentTrackIndex.value >= filesRef.value.length - 1
+    const isLastTrack = queuePosition() >= queue.value.length - 1
     if (isLastTrack && repeatMode.value === 'off') {
       stop()
       return
@@ -223,6 +266,17 @@ export function useAudioPlayer(filesRef: Ref<File[]>) {
           stop()
           currentTrackIndex.value = -1
           currentPlayingFileName = null
+        }
+      }
+
+      // Zufallsfolge mitführen: entfernte Titel raus, neue an zufälligen Stellen.
+      if (shuffle.value) {
+        const present = new Set(newFiles)
+        const kept = shuffledFiles.value.filter((file) => present.has(file))
+        const keptSet = new Set(kept)
+        const added = newFiles.filter((file) => !keptSet.has(file))
+        if (added.length > 0 || kept.length !== shuffledFiles.value.length) {
+          shuffledFiles.value = insertRandomly(kept, added)
         }
       }
 
@@ -273,11 +327,14 @@ export function useAudioPlayer(filesRef: Ref<File[]>) {
     volume,
     isMuted,
     repeatMode,
+    shuffle,
     playlist,
+    queue,
     // Methods
     play,
     cue: loadTrack,
     cycleRepeatMode,
+    toggleShuffle,
     pause,
     stop,
     togglePlay,

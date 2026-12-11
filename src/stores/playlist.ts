@@ -65,6 +65,7 @@ export type HistoryLabel =
   | 'target_length_applied'
   | 'playlist_opened'
   | 'draft_loaded'
+  | 'player_order_applied'
 
 interface Snapshot {
   files: File[]
@@ -384,6 +385,22 @@ export const usePlaylistStore = defineStore('playlist', () => {
     sortFiles()
   }
 
+  /**
+   * Übernimmt die Abspielreihenfolge des Players (Zufallswiedergabe) als
+   * Reihenfolge der Playliste. Nur eine Umordnung derselben Dateien wird angenommen.
+   */
+  const applyOrder = (order: readonly File[]): boolean => {
+    const current = new Set(files.value)
+    if (order.length !== files.value.length || new Set(order).size !== order.length) return false
+    if (!order.every((file) => current.has(file))) return false
+    if (order.every((file, i) => file === files.value[i])) return true
+    history.record('player_order_applied')
+    files.value = order.slice()
+    sortOption.value = 'manual'
+    generatePlaylist()
+    return true
+  }
+
   /** User picked a sort option: one undoable step for option + resulting order. */
   const applySortOption = (option: SortOption) => {
     history.record('sorted')
@@ -694,6 +711,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
     moveFile,
     sortFiles,
     applySortOption,
+    applyOrder,
     setPlaylistName,
     setOutputFormat,
     setReplaceMode,

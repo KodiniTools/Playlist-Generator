@@ -294,6 +294,7 @@ const de = {
   history_target_length_applied: 'Ziel-Länge angewendet',
   history_playlist_opened: 'Wiedergabeliste geöffnet',
   history_draft_loaded: 'Entwurf geladen',
+  history_player_order_applied: 'Zufallsreihenfolge übernommen',
   button_drafts: 'Entwürfe',
   drafts_title: 'Entwürfe',
   drafts_description:
@@ -416,6 +417,11 @@ const de = {
   player_unmute: 'Ton einschalten',
   player_queue: 'Warteschlange',
   player_repeat_off: 'Wiederholen: Aus',
+  player_shuffle_on: 'Zufallswiedergabe: An',
+  player_shuffle_off: 'Zufallswiedergabe: Aus',
+  player_apply_order: 'In Playliste übernehmen',
+  player_apply_order_title: 'Diese Zufallsreihenfolge als Reihenfolge der Playliste übernehmen',
+  player_order_applied: 'Reihenfolge in die Playliste übernommen',
   player_repeat_all: 'Wiederholen: Ganze Wiedergabeliste',
   player_repeat_one: 'Wiederholen: Aktueller Track',
 

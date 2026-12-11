@@ -2,6 +2,16 @@
   <div class="player__queue">
     <div class="player__queue-header">
       <span class="player__queue-title">{{ t('player_queue') }}</span>
+      <UiButton
+        v-if="shuffled"
+        class="player__queue-apply"
+        variant="ghost"
+        size="sm"
+        :title="t('player_apply_order_title')"
+        @click="emit('apply-order')"
+      >
+        {{ t('player_apply_order') }}
+      </UiButton>
       <UiIconButton size="sm" :label="t('shortcuts_close_btn')" @click="emit('close')">
         <svg
           viewBox="0 0 24 24"
@@ -16,18 +26,21 @@
       </UiIconButton>
     </div>
     <ul class="player__queue-list">
-      <li v-for="(track, idx) in tracks" :key="`${track.name}-${idx}`">
+      <li v-for="(track, idx) in tracks" :key="`${track.name}-${track.index}`">
         <button
           type="button"
-          :class="['player__queue-item', { 'player__queue-item--active': idx === currentIndex }]"
+          :class="[
+            'player__queue-item',
+            { 'player__queue-item--active': track.index === currentIndex },
+          ]"
           :title="track.title"
-          :aria-current="idx === currentIndex ? 'true' : undefined"
-          @click="emit('play', idx)"
+          :aria-current="track.index === currentIndex ? 'true' : undefined"
+          @click="emit('play', track.index)"
         >
           <span class="player__queue-index">{{ idx + 1 }}</span>
           <span class="player__queue-name">{{ track.title }}</span>
           <svg
-            v-if="idx === currentIndex && isPlaying"
+            v-if="track.index === currentIndex && isPlaying"
             class="player__queue-playing"
             viewBox="0 0 16 16"
             aria-hidden="true"
@@ -43,20 +56,30 @@
 </template>
 
 <script setup lang="ts">
-  import { UiIconButton } from '../ui'
+  import { UiButton, UiIconButton } from '../ui'
   import type { PlayerTrack } from '../../composables/useAudioPlayer'
   import { useTranslation } from '../../composables/useTranslation'
 
-  /** Warteschlange über der Player-Leiste; Klick auf einen Eintrag spielt ihn ab. */
-  defineProps<{
-    tracks: readonly PlayerTrack[]
-    currentIndex: number
-    isPlaying: boolean
-  }>()
+  /**
+   * Warteschlange über der Player-Leiste in Abspielreihenfolge; Klick auf einen
+   * Eintrag spielt ihn ab (`play` meldet den Index in der Playliste). Bei
+   * Zufallswiedergabe lässt sich die Reihenfolge in die Playliste übernehmen.
+   */
+  withDefaults(
+    defineProps<{
+      tracks: readonly PlayerTrack[]
+      /** Index des laufenden Titels in der Playliste. */
+      currentIndex: number
+      isPlaying: boolean
+      shuffled?: boolean
+    }>(),
+    { shuffled: false },
+  )
 
   const emit = defineEmits<{
     play: [index: number]
     close: []
+    'apply-order': []
   }>()
 
   const { t } = useTranslation()
@@ -86,6 +109,10 @@
     gap: var(--ds-space-2);
     padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
     border-bottom: var(--ds-border-width) solid var(--ds-border);
+  }
+
+  .player__queue-apply {
+    margin-left: auto;
   }
 
   .player__queue-title {

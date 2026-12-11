@@ -288,6 +288,7 @@ const en: Record<TranslationKey, string> = {
   history_target_length_applied: 'Target length applied',
   history_playlist_opened: 'Playlist opened',
   history_draft_loaded: 'Draft loaded',
+  history_player_order_applied: 'Shuffled order applied',
   button_drafts: 'Drafts',
   drafts_title: 'Drafts',
   drafts_description:
@@ -409,6 +410,11 @@ const en: Record<TranslationKey, string> = {
   player_unmute: 'Unmute',
   player_queue: 'Queue',
   player_repeat_off: 'Repeat: Off',
+  player_shuffle_on: 'Shuffle: On',
+  player_shuffle_off: 'Shuffle: Off',
+  player_apply_order: 'Apply to playlist',
+  player_apply_order_title: 'Use this shuffled order as the playlist order',
+  player_order_applied: 'Order applied to the playlist',
   player_repeat_all: 'Repeat: Entire playlist',
   player_repeat_one: 'Repeat: Current track',
 
