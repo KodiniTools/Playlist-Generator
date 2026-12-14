@@ -497,17 +497,89 @@
         "$description": "Kartenfläche der Landingpage: Verlauf von Panel zu Seite",
         "$extensions": { "css": "--ds-card-gradient" }
       },
-      "accentFillGrad": {
-        "$type": "gradient",
-        "$value": "linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%)",
-        "$description": "Fläche der Primär-Buttons: dreistufiger dunkelgoldener Verlauf (oberste Stufe 4,58:1 mit Weiß)",
-        "$extensions": { "css": "--ds-accent-fill-grad" }
+      "btnGold": {
+        "$type": "color",
+        "$value": "#e3c798",
+        "$description": "Hellgold-Button: Grundfarbe unter dem Verlauf (mittlere Stufe)",
+        "$extensions": { "css": "--ds-btn-gold" }
       },
-      "accentFillGradHover": {
+      "btnGoldHover": {
+        "$type": "color",
+        "$value": "#d8b37a",
+        "$description": "Hellgold-Button :hover, Grundfarbe",
+        "$extensions": { "css": "--ds-btn-gold-hover" }
+      },
+      "btnGoldActive": {
+        "$type": "color",
+        "$value": "#d0a464",
+        "$description": "Hellgold-Button gedrückt, Grundfarbe",
+        "$extensions": { "css": "--ds-btn-gold-active" }
+      },
+      "btnGoldBg": {
         "$type": "gradient",
-        "$value": "linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%)",
-        "$description": "Primär-Button :hover",
-        "$extensions": { "css": "--ds-accent-fill-grad-hover" }
+        "$value": "linear-gradient(180deg, #f1deba 0%, #e3c798 45%, #d3ab6f 100%)",
+        "$description": "Hellgold-Verlauf der Buttons (Stufen wie Alarmtool #119 / Home #568)",
+        "$extensions": { "css": "--ds-btn-gold-bg" }
+      },
+      "btnGoldBgHover": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #e6cca0 0%, #d8b37a 45%, #cc9e5c 100%)",
+        "$description": "Hellgold-Verlauf :hover",
+        "$extensions": { "css": "--ds-btn-gold-bg-hover" }
+      },
+      "btnGoldBgActive": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #d8b37a 0%, #d0a464 50%, #cc9e5c 100%)",
+        "$description": "Hellgold-Verlauf gedrückt",
+        "$extensions": { "css": "--ds-btn-gold-bg-active" }
+      },
+      "btnGoldText": {
+        "$type": "color",
+        "$value": "#2a1a04",
+        "$description": "Schrift auf Hellgold: dunkel, 6,9–12,7:1 auf allen Stufen",
+        "$extensions": { "css": "--ds-btn-gold-text" }
+      },
+      "btnGoldContour": {
+        "$type": "shadow",
+        "$value": "none",
+        "$description": "Text-Kontur (nur im Hell-Theme)",
+        "$extensions": { "css": "--ds-btn-gold-contour" }
+      },
+      "btnGoldIconContour": {
+        "$type": "filter",
+        "$value": "none",
+        "$description": "Icon-Kontur (nur im Hell-Theme)",
+        "$extensions": { "css": "--ds-btn-gold-icon-contour" }
+      },
+      "btnGoldBorder": {
+        "$type": "color",
+        "$value": "#d3ab6f",
+        "$description": "Rahmen der Hellgold-Buttons",
+        "$extensions": { "css": "--ds-btn-gold-border" }
+      },
+      "btnGoldFocus": {
+        "$type": "color",
+        "$value": "#f1deba",
+        "$description": "Fokusring der Hellgold-Buttons (3 px, 3 px Abstand)",
+        "$extensions": { "css": "--ds-btn-gold-focus" }
+      },
+      "btnGoldDisabledBg": {
+        "$type": "color",
+        "$value": "#3a3324",
+        "$description": "Deaktivierter Hellgold-Button: Fläche",
+        "$extensions": { "css": "--ds-btn-gold-disabled-bg" }
+      },
+      "btnGoldDisabledText": {
+        "$type": "color",
+        "$value": "#cbbd9c",
+        "$description": "Deaktivierter Hellgold-Button: Schrift",
+        "$extensions": { "css": "--ds-btn-gold-disabled-text" }
+      },
+      "btnGoldDisabledBorder": {
+        "$type": "color",
+        "$value": "#6f6045",
+        "$description": "Deaktivierter Hellgold-Button: gestrichelter Rahmen",
+        "$extensions": { "css": "--ds-btn-gold-disabled-border" }
       },
       "consoleBg": {
         "$type": "gradient",
@@ -565,17 +637,89 @@
         "$description": "Kartenfläche der Landingpage: Verlauf von Panel zu Seite",
         "$extensions": { "css": "--ds-card-gradient" }
       },
-      "accentFillGrad": {
-        "$type": "gradient",
-        "$value": "linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%)",
-        "$description": "Fläche der Primär-Buttons: dreistufiger dunkelgoldener Verlauf (oberste Stufe 4,58:1 mit Weiß)",
-        "$extensions": { "css": "--ds-accent-fill-grad" }
+      "btnGold": {
+        "$type": "color",
+        "$value": "#ecd6ae",
+        "$description": "Hellgold-Button: Grundfarbe unter dem Verlauf (mittlere Stufe)",
+        "$extensions": { "css": "--ds-btn-gold" }
       },
-      "accentFillGradHover": {
+      "btnGoldHover": {
+        "$type": "color",
+        "$value": "#e0c290",
+        "$description": "Hellgold-Button :hover, Grundfarbe",
+        "$extensions": { "css": "--ds-btn-gold-hover" }
+      },
+      "btnGoldActive": {
+        "$type": "color",
+        "$value": "#d2a96b",
+        "$description": "Hellgold-Button gedrückt, Grundfarbe",
+        "$extensions": { "css": "--ds-btn-gold-active" }
+      },
+      "btnGoldBg": {
         "$type": "gradient",
-        "$value": "linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%)",
-        "$description": "Primär-Button :hover",
-        "$extensions": { "css": "--ds-accent-fill-grad-hover" }
+        "$value": "linear-gradient(180deg, #f7e8c9 0%, #ecd6ae 45%, #dcba85 100%)",
+        "$description": "Hellgold-Verlauf der Buttons (Stufen wie Alarmtool #119 / Home #568)",
+        "$extensions": { "css": "--ds-btn-gold-bg" }
+      },
+      "btnGoldBgHover": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #efdcb6 0%, #e0c290 45%, #d2a96b 100%)",
+        "$description": "Hellgold-Verlauf :hover",
+        "$extensions": { "css": "--ds-btn-gold-bg-hover" }
+      },
+      "btnGoldBgActive": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #e0c290 0%, #d2a96b 50%, #cc9e5c 100%)",
+        "$description": "Hellgold-Verlauf gedrückt",
+        "$extensions": { "css": "--ds-btn-gold-bg-active" }
+      },
+      "btnGoldText": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Schrift auf Hellgold: weiß mit 1-px-Kontur #2a1a04 (Kontur gegen Gold 6,9–13,9:1, Weiß gegen Kontur 16,8:1)",
+        "$extensions": { "css": "--ds-btn-gold-text" }
+      },
+      "btnGoldContour": {
+        "$type": "shadow",
+        "$value": "1px 0 0 #2a1a04, -1px 0 0 #2a1a04, 0 1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px 1px 0 #2a1a04, -1px 1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px -1px 0 #2a1a04",
+        "$description": "Geschlossene 1-px-Kontur der Schrift (8 × text-shadow); zählt nach WCAG 2.2 als Teil des Buchstabens",
+        "$extensions": { "css": "--ds-btn-gold-contour" }
+      },
+      "btnGoldIconContour": {
+        "$type": "filter",
+        "$value": "drop-shadow(1px 0 0 #2a1a04) drop-shadow(-1px 0 0 #2a1a04) drop-shadow(0 1px 0 #2a1a04) drop-shadow(0 -1px 0 #2a1a04)",
+        "$description": "1-px-Kontur der Icons (drop-shadow)",
+        "$extensions": { "css": "--ds-btn-gold-icon-contour" }
+      },
+      "btnGoldBorder": {
+        "$type": "color",
+        "$value": "#7a5218",
+        "$description": "Rahmen hebt die Fläche ≥ 6,3:1 von hellen Seiten ab (WCAG 1.4.11)",
+        "$extensions": { "css": "--ds-btn-gold-border" }
+      },
+      "btnGoldFocus": {
+        "$type": "color",
+        "$value": "#0058a0",
+        "$description": "Fokusring der Hellgold-Buttons (3 px, 3 px Abstand)",
+        "$extensions": { "css": "--ds-btn-gold-focus" }
+      },
+      "btnGoldDisabledBg": {
+        "$type": "color",
+        "$value": "#ece4d0",
+        "$description": "Deaktivierter Hellgold-Button: Fläche",
+        "$extensions": { "css": "--ds-btn-gold-disabled-bg" }
+      },
+      "btnGoldDisabledText": {
+        "$type": "color",
+        "$value": "#5c4a2c",
+        "$description": "Deaktivierter Hellgold-Button: Schrift",
+        "$extensions": { "css": "--ds-btn-gold-disabled-text" }
+      },
+      "btnGoldDisabledBorder": {
+        "$type": "color",
+        "$value": "#8a7a5c",
+        "$description": "Deaktivierter Hellgold-Button: gestrichelter Rahmen",
+        "$extensions": { "css": "--ds-btn-gold-disabled-border" }
       },
       "consoleBg": {
         "$type": "gradient",

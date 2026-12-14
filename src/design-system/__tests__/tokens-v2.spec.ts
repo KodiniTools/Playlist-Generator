@@ -192,38 +192,87 @@ describe('tokens-v2.ts', () => {
   })
 })
 
-describe('Verlauf der Primär-Buttons', () => {
-  const blocks = [
-    ['dark', rootBlock],
-    ['light (.light-theme)', lightBlock],
-    ["light ([data-theme='light'])", dataThemeLightBlock],
-  ] as const
+describe('Hellgold-Buttons', () => {
+  const INK = '#2a1a04'
+  const stops = (block: Record<string, string | undefined>, name: string) =>
+    block[name]?.match(/#[0-9a-f]{6}/gi) ?? []
+  const GRADS = ['--ds-btn-gold-bg', '--ds-btn-gold-bg-hover', '--ds-btn-gold-bg-active']
+  const SOLIDS = ['--ds-btn-gold', '--ds-btn-gold-hover', '--ds-btn-gold-active']
+  const goldColors = (block: Record<string, string | undefined>) => [
+    ...GRADS.flatMap((name) => stops(block, name)),
+    ...SOLIDS.map((name) => block[name] ?? ''),
+  ]
 
-  it.each(blocks)('%s: jede Stufe hält mit weißer Schrift AA', (_name, block) => {
-    for (const name of ['--ds-accent-fill-grad', '--ds-accent-fill-grad-hover']) {
-      const stops = block[name]?.match(/#[0-9a-f]{6}/gi) ?? []
-      expect(stops).toHaveLength(3)
-      for (const stop of stops) {
-        expect(contrastRatio('#ffffff', stop)).toBeGreaterThanOrEqual(AA)
-      }
+  it('dunkel: Schrift #2a1a04 hält auf jeder Goldstufe mindestens 6,8:1', () => {
+    expect(rootBlock['--ds-btn-gold-text']).toBe(INK)
+    expect(rootBlock['--ds-btn-gold-contour']).toBe('none')
+    for (const name of GRADS) expect(stops(rootBlock, name)).toHaveLength(3)
+    for (const color of goldColors(rootBlock)) {
+      expect(contrastRatio(INK, color)).toBeGreaterThanOrEqual(6.8)
     }
   })
 
-  it('Primär-Buttons, Hero-Button und aktiver Sprachknopf nutzen den Verlauf', () => {
-    const uses = (path: string, pattern: RegExp) =>
-      expect(readRelative(base, path)).toMatch(pattern)
-    const fill = /background: var\(--ds-accent-fill-grad\)/
-    const hover = /background: var\(--ds-accent-fill-grad-hover\)/
+  it.each([
+    ['light (.light-theme)', lightBlock],
+    ["light ([data-theme='light'])", dataThemeLightBlock],
+  ] as const)('%s: weiße Schrift mit Kontur #2a1a04 und Rahmen #7a5218', (_name, block) => {
+    expect(block['--ds-btn-gold-text']).toBe('#ffffff')
+    const contour = block['--ds-btn-gold-contour'] ?? ''
+    expect(contour.match(/#2a1a04/g)).toHaveLength(8)
+    expect(block['--ds-btn-gold-icon-contour']?.match(/drop-shadow\(/g)).toHaveLength(4)
+    for (const name of GRADS) expect(stops(block, name)).toHaveLength(3)
+    // Kontur gegen Gold (WCAG 2.2, Note 5: schmaler Umriss zählt zum Buchstaben)
+    for (const color of goldColors(block)) {
+      expect(contrastRatio(INK, color)).toBeGreaterThanOrEqual(6.8)
+    }
+    expect(contrastRatio('#ffffff', INK)).toBeGreaterThanOrEqual(16.8)
+    // Rahmen gegen helle Seiten (1.4.11) und Fokusring
+    expect(block['--ds-btn-gold-border']).toBe('#7a5218')
+    // Seite und Karte: mindestens 6,3:1; Fläche 2 (Eingabefelder, Tasten) mindestens 3:1
+    expect(contrastRatio('#7a5218', block['--ds-surface-0'] ?? '')).toBeGreaterThanOrEqual(6.3)
+    expect(contrastRatio('#7a5218', block['--ds-surface-1'] ?? '')).toBeGreaterThanOrEqual(6.3)
+    for (const surface of ['--ds-surface-0', '--ds-surface-1', '--ds-surface-2']) {
+      expect(contrastRatio('#7a5218', block[surface] ?? '')).toBeGreaterThanOrEqual(3)
+      expect(
+        contrastRatio(block['--ds-btn-gold-focus'] ?? '', block[surface] ?? ''),
+      ).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('dunkel: Goldfläche und Fokusring heben sich von den Navy-Flächen ab', () => {
+    for (const surface of ['--ds-surface-0', '--ds-surface-1', '--ds-surface-2']) {
+      for (const color of goldColors(rootBlock)) {
+        expect(contrastRatio(color, rootBlock[surface] ?? '')).toBeGreaterThanOrEqual(3)
+      }
+      expect(
+        contrastRatio(rootBlock['--ds-btn-gold-focus'] ?? '', rootBlock[surface] ?? ''),
+      ).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('Primär-Buttons, Play, Hero-Button und aktiver Sprachknopf nutzen die Tokens', () => {
     for (const path of [
       '../../components/ui/UiButton.vue',
       '../../components/ui/UiIconButton.vue',
       '../../assets/kodini-landing-modern.css',
     ]) {
-      uses(path, fill)
-      uses(path, hover)
+      const source = readRelative(base, path)
+      for (const token of [
+        'background-image: var(--ds-btn-gold-bg)',
+        'background-image: var(--ds-btn-gold-bg-hover)',
+        'background-image: var(--ds-btn-gold-bg-active)',
+        'color: var(--ds-btn-gold-text)',
+        'text-shadow: var(--ds-btn-gold-contour)',
+        'outline: 3px solid var(--ds-btn-gold-focus)',
+        '@media (forced-colors: active)',
+        'min-height: 44px',
+      ]) {
+        expect(source, `${path}: ${token}`).toContain(token)
+      }
+      expect(source).not.toMatch(/accent-fill-grad/)
     }
     expect(mainCss).toMatch(
-      /\.global-nav-lang-btn\.active \{\s*background: var\(--ds-accent-fill-grad\) !important;/,
+      /\.global-nav-lang-btn\.active \{[^}]*background-image: var\(--ds-btn-gold-bg\) !important;[^}]*color: var\(--ds-btn-gold-text\) !important;/,
     )
   })
 })

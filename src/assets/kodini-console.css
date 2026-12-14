@@ -19,8 +19,8 @@
    - `body` vor dem Selektor hebt die Spezifität über die scoped Regeln der
      Komponenten und über die Etappen-Dateien, unabhängig von der Reihenfolge
      der CSS-Chunks.
-   - Gold-Flächen mit Text bleiben der Primär-Button (--ds-accent-fill-grad,
-     weiße Schrift), kein heller Goldknopf mit dunkler Schrift.
+   - Gold-Flächen mit Text bleiben der Primär-Button (hellgold, --ds-btn-gold-*
+     in tokens-v2.css).
    ========================================================================== */
 
 /* === Konsolen-Bereiche: Tokens auf die Konsolenfarben legen === */

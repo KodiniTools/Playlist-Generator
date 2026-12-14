@@ -61,9 +61,23 @@
     radial-gradient(ellipse at 85% 0%, rgba(38, 167, 187, 0.16), transparent 68%),
     radial-gradient(ellipse at 12% 0%, rgba(55, 114, 202, 0.2), transparent 62%);
   --ds-card-gradient: linear-gradient(150deg, var(--ds-surface-1), var(--ds-surface-0));
-  /* Primär-Buttons: dreistufiger dunkelgoldener Verlauf, weiße Schrift bleibt über 4,5:1 */
-  --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  /* Hellgold-Buttons (Kodini 14.12.2026, Werte wie Home #568): dunkel = Schrift #2a1a04,
+     hell = weiße Schrift mit 1-px-Kontur #2a1a04 und Rahmen #7a5218. Verläufe stehen in jedem
+     Theme-Block vollständig, weil var() auf dem deklarierenden Element aufgelöst wird. */
+  --ds-btn-gold: #e3c798;
+  --ds-btn-gold-hover: #d8b37a;
+  --ds-btn-gold-active: #d0a464;
+  --ds-btn-gold-bg: linear-gradient(180deg, #f1deba 0%, #e3c798 45%, #d3ab6f 100%);
+  --ds-btn-gold-bg-hover: linear-gradient(180deg, #e6cca0 0%, #d8b37a 45%, #cc9e5c 100%);
+  --ds-btn-gold-bg-active: linear-gradient(180deg, #d8b37a 0%, #d0a464 50%, #cc9e5c 100%);
+  --ds-btn-gold-text: #2a1a04;
+  --ds-btn-gold-contour: none;
+  --ds-btn-gold-icon-contour: none;
+  --ds-btn-gold-border: #d3ab6f;
+  --ds-btn-gold-focus: #f1deba;
+  --ds-btn-gold-disabled-bg: #3a3324;
+  --ds-btn-gold-disabled-text: #cbbd9c;
+  --ds-btn-gold-disabled-border: #6f6045;
 
   /* Konsole der App: dunkel im Dunkel-Theme, hell im Hell-Theme; Kontrast-Themes überschreiben sie flach */
   --ds-console-edge: #5a6577;
@@ -196,9 +210,26 @@
     radial-gradient(ellipse at 85% 0%, rgba(35, 162, 195, 0.16), transparent 68%),
     radial-gradient(ellipse at 12% 0%, rgba(86, 147, 216, 0.15), transparent 62%);
   --ds-card-gradient: linear-gradient(150deg, var(--ds-surface-1), var(--ds-surface-0));
-  /* Primär-Buttons: dreistufiger dunkelgoldener Verlauf, weiße Schrift bleibt über 4,5:1 */
-  --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  /* Hellgold-Buttons (Kodini 14.12.2026, Werte wie Home #568): dunkel = Schrift #2a1a04,
+     hell = weiße Schrift mit 1-px-Kontur #2a1a04 und Rahmen #7a5218. Verläufe stehen in jedem
+     Theme-Block vollständig, weil var() auf dem deklarierenden Element aufgelöst wird. */
+  --ds-btn-gold: #ecd6ae;
+  --ds-btn-gold-hover: #e0c290;
+  --ds-btn-gold-active: #d2a96b;
+  --ds-btn-gold-bg: linear-gradient(180deg, #f7e8c9 0%, #ecd6ae 45%, #dcba85 100%);
+  --ds-btn-gold-bg-hover: linear-gradient(180deg, #efdcb6 0%, #e0c290 45%, #d2a96b 100%);
+  --ds-btn-gold-bg-active: linear-gradient(180deg, #e0c290 0%, #d2a96b 50%, #cc9e5c 100%);
+  --ds-btn-gold-text: #ffffff;
+  --ds-btn-gold-contour:
+    1px 0 0 #2a1a04, -1px 0 0 #2a1a04, 0 1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px 1px 0 #2a1a04,
+    -1px 1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px -1px 0 #2a1a04;
+  --ds-btn-gold-icon-contour: drop-shadow(1px 0 0 #2a1a04) drop-shadow(-1px 0 0 #2a1a04)
+    drop-shadow(0 1px 0 #2a1a04) drop-shadow(0 -1px 0 #2a1a04);
+  --ds-btn-gold-border: #7a5218;
+  --ds-btn-gold-focus: #0058a0;
+  --ds-btn-gold-disabled-bg: #ece4d0;
+  --ds-btn-gold-disabled-text: #5c4a2c;
+  --ds-btn-gold-disabled-border: #8a7a5c;
 
   /* Konsole der App: dunkel im Dunkel-Theme, hell im Hell-Theme; Kontrast-Themes überschreiben sie flach */
   --ds-console-edge: #b8b0a0;
@@ -265,9 +296,26 @@
     radial-gradient(ellipse at 85% 0%, rgba(35, 162, 195, 0.16), transparent 68%),
     radial-gradient(ellipse at 12% 0%, rgba(86, 147, 216, 0.15), transparent 62%);
   --ds-card-gradient: linear-gradient(150deg, var(--ds-surface-1), var(--ds-surface-0));
-  /* Primär-Buttons: dreistufiger dunkelgoldener Verlauf, weiße Schrift bleibt über 4,5:1 */
-  --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  /* Hellgold-Buttons (Kodini 14.12.2026, Werte wie Home #568): dunkel = Schrift #2a1a04,
+     hell = weiße Schrift mit 1-px-Kontur #2a1a04 und Rahmen #7a5218. Verläufe stehen in jedem
+     Theme-Block vollständig, weil var() auf dem deklarierenden Element aufgelöst wird. */
+  --ds-btn-gold: #ecd6ae;
+  --ds-btn-gold-hover: #e0c290;
+  --ds-btn-gold-active: #d2a96b;
+  --ds-btn-gold-bg: linear-gradient(180deg, #f7e8c9 0%, #ecd6ae 45%, #dcba85 100%);
+  --ds-btn-gold-bg-hover: linear-gradient(180deg, #efdcb6 0%, #e0c290 45%, #d2a96b 100%);
+  --ds-btn-gold-bg-active: linear-gradient(180deg, #e0c290 0%, #d2a96b 50%, #cc9e5c 100%);
+  --ds-btn-gold-text: #ffffff;
+  --ds-btn-gold-contour:
+    1px 0 0 #2a1a04, -1px 0 0 #2a1a04, 0 1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px 1px 0 #2a1a04,
+    -1px 1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px -1px 0 #2a1a04;
+  --ds-btn-gold-icon-contour: drop-shadow(1px 0 0 #2a1a04) drop-shadow(-1px 0 0 #2a1a04)
+    drop-shadow(0 1px 0 #2a1a04) drop-shadow(0 -1px 0 #2a1a04);
+  --ds-btn-gold-border: #7a5218;
+  --ds-btn-gold-focus: #0058a0;
+  --ds-btn-gold-disabled-bg: #ece4d0;
+  --ds-btn-gold-disabled-text: #5c4a2c;
+  --ds-btn-gold-disabled-border: #8a7a5c;
 
   /* Konsole der App: dunkel im Dunkel-Theme, hell im Hell-Theme; Kontrast-Themes überschreiben sie flach */
   --ds-console-edge: #b8b0a0;

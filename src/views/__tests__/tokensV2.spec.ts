@@ -122,7 +122,7 @@ describe('main.css als reine Basis', () => {
     expect(body).toContain('--accent-color: var(--ds-accent)')
     expect(body).toMatch(/background: var\(--ds-surface-1\) !important/)
     expect(mainCss).toMatch(
-      /\.global-nav-lang-btn\.active \{[^}]*color: var\(--ds-on-accent\) !important/,
+      /\.global-nav-lang-btn\.active \{[^}]*color: var\(--ds-btn-gold-text\) !important/,
     )
   })
 })

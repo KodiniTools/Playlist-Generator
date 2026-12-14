@@ -140,7 +140,14 @@ describe('Design-Tokens in allen Styles', () => {
       return !/^inset 0 (0 0 1px|-?2px 0) var\(--ds-[\w-]+\)$/.test(value)
     })
     expect(shadows).toEqual([])
-    expect(find(/text-shadow:|backdrop-filter:|drop-shadow\(/g)).toEqual([])
+    // Ausnahme: 1-px-Kontur der weißen Schrift auf Hellgold-Buttons im Hell-Theme
+    // (Vorgabe Kodini 14.12.2026, Werte in tokens-v2.css). `none` hebt sie wieder auf.
+    expect(
+      find(
+        /(text-shadow:\s*[^;]+)|backdrop-filter:|drop-shadow\(/g,
+        (m) => !/^text-shadow:\s*(var\(--ds-btn-gold-contour\)|none)$/.test((m[1] ?? '').trim()),
+      ),
+    ).toEqual([])
   })
 
   it('keine Farbverläufe (Scrims aus Transparent/Schwarz/Weiß ausgenommen)', () => {
