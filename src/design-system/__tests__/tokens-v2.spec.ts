@@ -271,8 +271,7 @@ describe('Hellgold-Buttons', () => {
       }
       expect(source).not.toMatch(/accent-fill-grad/)
     }
-    expect(mainCss).toMatch(
-      /\.global-nav-lang-btn\.active \{[^}]*background-image: var\(--ds-btn-gold-bg\) !important;[^}]*color: var\(--ds-btn-gold-text\) !important;/,
-    )
+    // Sprachumschalter: nur zentral im Home-Partial
+    expect(mainCss).not.toContain('.global-nav-lang-btn')
   })
 })
