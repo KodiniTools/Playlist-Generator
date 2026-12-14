@@ -144,10 +144,14 @@ html body .global-nav .global-nav-dropdown-menu {
   box-shadow: var(--ds-shadow-overlay) !important;
 }
 
-/* Aktive Sprache wie der Primärbutton der App: dunkles Gold mit weißem Text. */
+/* Aktive Sprache wie der Primärbutton der App: Hellgold (--ds-btn-gold-*), dunkel mit
+   dunkler Schrift, hell mit weißer Schrift, 1-px-Kontur und dunkelgoldenem Rahmen. */
 html body .global-nav .global-nav-lang-btn.active {
-  background: var(--ds-accent-fill-grad) !important;
-  color: var(--ds-on-accent) !important;
+  border-color: var(--ds-btn-gold-border) !important;
+  background-color: var(--ds-btn-gold) !important;
+  background-image: var(--ds-btn-gold-bg) !important;
+  color: var(--ds-btn-gold-text) !important;
+  text-shadow: var(--ds-btn-gold-contour);
 }
 
 html body .global-nav .global-nav-theme-toggle:hover {

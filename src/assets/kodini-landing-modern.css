@@ -9,8 +9,9 @@
    - Gilt ausschließlich unter .landing-page; `body` davor hält die Regeln über
      scoped Styles gemeinsam genutzter Komponenten.
    - Farben nur aus Tokens (--ds-landing-glow, --ds-card-gradient,
-     --ds-heading-accent in tokens-v2.css). Der Button nutzt --ds-accent-fill
-     mit weißer Schrift (Regel dieses Projekts für gefüllte Goldflächen).
+     --ds-heading-accent in tokens-v2.css). Der Button ist hellgold
+     (--ds-btn-gold-*): dunkel mit dunkler Schrift, hell mit weißer Schrift,
+     1-px-Kontur und dunkelgoldenem Rahmen.
    - Schrift: wie im Vorbild durchgehend Supreme Regular 400, ohne
      synthetisches Fett.
    ========================================================================== */
@@ -97,23 +98,46 @@ body .landing-page .btn-hero {
   justify-content: center;
   height: var(--ds-control-lg);
   padding: 0 var(--ds-space-5);
+  border: var(--ds-border-width) solid var(--ds-btn-gold-border);
   border-radius: var(--ds-radius-md);
-  background: var(--ds-accent-fill-grad);
-  color: var(--ds-on-accent);
+  background-color: var(--ds-btn-gold);
+  background-image: var(--ds-btn-gold-bg);
+  color: var(--ds-btn-gold-text);
   font-size: var(--ds-text-lg);
   font-weight: var(--ds-weight-semibold);
   text-decoration: none;
+  text-shadow: var(--ds-btn-gold-contour);
   transition: background-color var(--ds-duration) var(--ds-ease);
 }
 
 body .landing-page .btn-hero:hover {
-  background: var(--ds-accent-fill-grad-hover);
-  color: var(--ds-on-accent);
+  background-color: var(--ds-btn-gold-hover);
+  background-image: var(--ds-btn-gold-bg-hover);
+  color: var(--ds-btn-gold-text);
+}
+
+body .landing-page .btn-hero:active {
+  background-color: var(--ds-btn-gold-active);
+  background-image: var(--ds-btn-gold-bg-active);
 }
 
 body .landing-page .btn-hero:focus-visible {
-  outline: none;
-  box-shadow: var(--ds-focus-ring);
+  outline: 3px solid var(--ds-btn-gold-focus);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+@media (pointer: coarse) {
+  body .landing-page .btn-hero {
+    min-height: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  body .landing-page .btn-hero {
+    border-color: ButtonText;
+    text-shadow: none;
+  }
 }
 
 /* Hero-Bild: nie größer als 800 px, skaliert auf die Spaltenbreite. Die

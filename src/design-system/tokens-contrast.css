@@ -36,8 +36,21 @@
   --ds-accent-soft: rgba(107, 73, 16, 0.14);
   --ds-accent-fill: #6b4910;
   --ds-accent-fill-hover: #573b0d;
-  --ds-accent-fill-grad: #6b4910;
-  --ds-accent-fill-grad-hover: #573b0d;
+  /* Hellgold-Buttons flach, dunkle Schrift ohne Kontur (mindestens 7,3:1) */
+  --ds-btn-gold: #ecd6ae;
+  --ds-btn-gold-hover: #e0c290;
+  --ds-btn-gold-active: #d2a96b;
+  --ds-btn-gold-bg: none;
+  --ds-btn-gold-bg-hover: none;
+  --ds-btn-gold-bg-active: none;
+  --ds-btn-gold-text: #2a1a04;
+  --ds-btn-gold-contour: none;
+  --ds-btn-gold-icon-contour: none;
+  --ds-btn-gold-border: #2a1a04;
+  --ds-btn-gold-focus: #14213a;
+  --ds-btn-gold-disabled-bg: #ece4d0;
+  --ds-btn-gold-disabled-text: #5c4a2c;
+  --ds-btn-gold-disabled-border: #6f6757;
   --ds-on-accent: #ffffff;
   --ds-link: #0b4a8c;
   --ds-heading-accent: #064f60;
@@ -69,8 +82,21 @@
   --ds-accent-soft: rgba(224, 176, 106, 0.16);
   --ds-accent-fill: #6b4910;
   --ds-accent-fill-hover: #573b0d;
-  --ds-accent-fill-grad: #6b4910;
-  --ds-accent-fill-grad-hover: #573b0d;
+  /* Hellgold-Buttons flach, dunkle Schrift ohne Kontur (mindestens 7,3:1) */
+  --ds-btn-gold: #e3c798;
+  --ds-btn-gold-hover: #d8b37a;
+  --ds-btn-gold-active: #d0a464;
+  --ds-btn-gold-bg: none;
+  --ds-btn-gold-bg-hover: none;
+  --ds-btn-gold-bg-active: none;
+  --ds-btn-gold-text: #2a1a04;
+  --ds-btn-gold-contour: none;
+  --ds-btn-gold-icon-contour: none;
+  --ds-btn-gold-border: #f1deba;
+  --ds-btn-gold-focus: #f2eee2;
+  --ds-btn-gold-disabled-bg: #3a3324;
+  --ds-btn-gold-disabled-text: #cbbd9c;
+  --ds-btn-gold-disabled-border: #7890b2;
   --ds-link: #a3cdf9;
   --ds-title-blue: #78c0f4;
 

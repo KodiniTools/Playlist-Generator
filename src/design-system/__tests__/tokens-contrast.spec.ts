@@ -81,6 +81,15 @@ describe.each(Object.entries(THEMES))('Kontrast-Theme %s', (_name, tokens) => {
     }
   })
 
+  it('Hellgold-Buttons: dunkle Schrift ohne Kontur erreicht mindestens 7:1', () => {
+    expect(tokens['--ds-btn-gold-contour']).toBe('none')
+    for (const fill of ['--ds-btn-gold', '--ds-btn-gold-hover', '--ds-btn-gold-active']) {
+      expect(
+        contrastRatio(hex(tokens, '--ds-btn-gold-text'), hex(tokens, fill)),
+      ).toBeGreaterThanOrEqual(AAA)
+    }
+  })
+
   it('weiße Schrift auf Gold-Flächen erreicht mindestens 7:1', () => {
     for (const fill of ['--ds-accent-fill', '--ds-accent-fill-hover']) {
       expect(

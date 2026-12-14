@@ -90,13 +90,70 @@
   }
 
   .ui-button--primary {
-    background: var(--ds-accent-fill-grad);
-    color: var(--ds-on-accent);
     font-weight: var(--ds-weight-semibold);
   }
 
+  /* Hellgold (Tokens --ds-btn-gold-* in tokens-v2.css): dunkel mit Schrift #2a1a04,
+     hell mit weißer Schrift, 1-px-Kontur und Rahmen #7a5218. */
+  .ui-button--primary {
+    border-color: var(--ds-btn-gold-border);
+    background-color: var(--ds-btn-gold);
+    background-image: var(--ds-btn-gold-bg);
+    color: var(--ds-btn-gold-text);
+    text-shadow: var(--ds-btn-gold-contour);
+  }
+
+  .ui-button--primary :deep(svg) {
+    filter: var(--ds-btn-gold-icon-contour);
+  }
+
   .ui-button--primary:hover:not(:disabled) {
-    background: var(--ds-accent-fill-grad-hover);
+    background-color: var(--ds-btn-gold-hover);
+    background-image: var(--ds-btn-gold-bg-hover);
+  }
+
+  .ui-button--primary:active:not(:disabled) {
+    background-color: var(--ds-btn-gold-active);
+    background-image: var(--ds-btn-gold-bg-active);
+  }
+
+  .ui-button--primary:focus-visible {
+    outline: 3px solid var(--ds-btn-gold-focus);
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+
+  .ui-button--primary:disabled {
+    border-style: dashed;
+    border-color: var(--ds-btn-gold-disabled-border);
+    background-color: var(--ds-btn-gold-disabled-bg);
+    background-image: none;
+    color: var(--ds-btn-gold-disabled-text);
+    text-shadow: none;
+    opacity: 1;
+  }
+
+  .ui-button--primary:disabled :deep(svg) {
+    filter: none;
+  }
+
+  /* Touch: Ziel mindestens 44 px */
+  @media (pointer: coarse) {
+    .ui-button--primary {
+      min-height: 44px;
+    }
+  }
+
+  /* Windows-Kontrastmodus: Systemfarben, Kontur aus, Rahmen sichtbar */
+  @media (forced-colors: active) {
+    .ui-button--primary {
+      border-color: ButtonText;
+      text-shadow: none;
+    }
+
+    .ui-button--primary :deep(svg) {
+      filter: none;
+    }
   }
 
   .ui-button--secondary {

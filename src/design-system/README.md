@@ -95,7 +95,7 @@ controlSizesV2.row // 44
 - **effect**: `--ds-focus-ring` (2 px Abstand, 2 px Gold), `--ds-shadow-overlay` (einziger Schatten),
   `--ds-app-glow` (dezente blau-cyan Verläufe der App-Fläche, als `background-image`),
   `--ds-landing-glow` (Seitenverlauf der Landingpage), `--ds-card-gradient` (Kartenfläche der Landingpage),
-  `--ds-accent-fill-grad`, `--ds-accent-fill-grad-hover` (Verlauf der Primär-Buttons).
+  `--ds-btn-gold-*` (Hellgold-Buttons: Grundfarbe, Verlauf, Hover, Gedrückt, Schrift, Kontur, Rahmen, Fokus, Deaktiviert).
 - **typography**: `--ds-font-sans`, `--ds-font-mono` (beide Supreme Regular, einzige Schrift der App), `--ds-text-xs … -3xl` (12 · 13 · 14 · 16 · 20 · 24 · 32),
   `--ds-weight-*`, `--ds-leading`, `--ds-leading-tight`, `--ds-tracking-tight`.
 - **spacing**: `--ds-space-1 … -16` im 4er-Raster.
@@ -107,7 +107,12 @@ controlSizesV2.row // 44
 
 ## Regeln für v2
 
-- Gold ist Vollfläche für Fokus und aktive Zustände. Kein Glow. Einzige Ausnahme bei Verläufen: Primär-Buttons tragen `--ds-accent-fill-grad` (Hover `--ds-accent-fill-grad-hover`), einen dreistufigen dunkelgoldenen Verlauf wie auf der KodiniTools-Startseite.
+- Gold ist Vollfläche für Fokus und aktive Zustände. Kein Glow. Einzige Ausnahme bei Verläufen: gefüllte Buttons (Primär-Button, Play, Hero-Button, aktive Sprache) sind **hellgold** (`--ds-btn-gold-bg`, Werte wie Startseite PR #568 und Alarmtool #119):
+  - Dunkel: Schrift `#2a1a04` (6,9–12,7:1 auf allen Stufen), Rahmen `#d3ab6f`, Fokus `#f1deba`.
+  - Hell: weiße Schrift mit 1-px-Kontur `#2a1a04` (`--ds-btn-gold-contour`, Icons `--ds-btn-gold-icon-contour`); Kontur gegen Gold 6,9–13,9:1, Weiß gegen Kontur 16,8:1 (WCAG 2.2, „contrast ratio“, Note 5). Rahmen `#7a5218` ≥ 6,3:1 gegen helle Seiten (1.4.11), Fokus `#0058a0`.
+  - Zustände: Hover und Gedrückt dunklere Stufen, Fokus 3-px-Umriss mit 3 px Abstand, Deaktiviert flach mit gestricheltem Rahmen, Windows-Kontrastmodus mit Systemrahmen und ohne Kontur, Touch-Ziel 44 px bei grobem Zeiger.
+  - Kontrast-Themes: flaches Hellgold mit dunkler Schrift ohne Kontur (≥ 7,3:1).
+  - Abzeichen (Schrittnummern, „Empfohlen“), Schalter, Regler und Fortschritt bleiben einfarbig.
 - Ein Rahmen: 1 px. Drei Radien: 6 / 10 / 16. Schatten nur für Overlays.
 - Hover ändert Farbe, nie Größe. 150 ms, nur Opacity und Transform animieren.
 - Icons aus einem Set (Lucide, Stroke 1.75), keine Emoji.
