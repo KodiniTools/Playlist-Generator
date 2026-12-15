@@ -69,43 +69,54 @@ const de = {
 
   // Landing Page - Hero
   hero_title: 'Audio Wiedergabeliste Generator',
-  hero_subtitle: 'M3U Playlist erstellen – in Sekunden, direkt im Browser',
+  hero_subtitle: 'M3U-Playlist erstellen – direkt im Browser, ohne Upload und Registrierung',
   hero_description:
-    'Verwandeln Sie Ihre lokalen Audiodateien in perfekt organisierte Wiedergabelisten. Unterstützt M3U, XSPF und JSON – kostenlos und 100% lokal in Ihrem Browser.',
+    'Aus MP3-, WAV- und FLAC-Dateien, ganzen Ordnern oder ZIP-Archiven entsteht eine geordnete Wiedergabeliste für Mediaplayer, Autoradio oder DJ-Software. Export als M3U, M3U8, PLS, XSPF, CSV, JSON und weitere Formate. Alles läuft lokal auf Ihrem Gerät.',
   hero_cta: 'Jetzt starten',
   hero_image_alt:
     'Audio Wiedergabeliste Generator: Dateiliste mit Laufzeiten und fertige M3U-Wiedergabeliste',
-  benefits_title: 'Warum der Audio Wiedergabeliste Generator?',
+
+  // Landing Page - So funktioniert's
+  howto_title: 'So funktioniert’s',
+  howto_step1_title: 'Dateien hinzufügen',
+  howto_step1_desc:
+    'MP3, WAV oder FLAC einzeln, als Ordner oder als ZIP-Archiv ins Fenster ziehen.',
+  howto_step2_title: 'Ordnen',
+  howto_step2_desc:
+    'Alphabetisch, nach Datum, nach Interpret und Album, zufällig oder per Drag & Drop. Laufzeiten und Tags werden automatisch gelesen.',
+  howto_step3_title: 'Speichern',
+  howto_step3_desc:
+    'Als M3U (VLC, Autoradio, MP3-Player), XSPF, CSV, JSON und weitere Formate. Die M3U kommt in den Musikordner, Details in den FAQ.',
+  benefits_title: 'Was der Generator kann',
 
   // Feature Cards
   feature1_title: 'Mehrere Formate',
   feature1_desc:
-    'Exportieren Sie Ihre Wiedergabelisten in M3U, XSPF oder JSON – kompatibel mit VLC, Winamp, iTunes und mehr.',
-  feature2_title: '100% Privat',
-  feature2_desc:
-    'Alle Dateien werden lokal verarbeitet. Keine Uploads, keine Server – Ihre Musik bleibt auf Ihrem Gerät.',
+    'M3U, M3U8, PLS, XSPF, CSV, JSON und weitere Formate. M3U spielen VLC, foobar2000, viele Autoradios und DJ-Programme mit M3U-Import ab.',
+  feature2_title: 'Lokal im Browser',
+  feature2_desc: 'Die Dateien werden im Browser gelesen und nirgends hochgeladen.',
   feature3_title: 'Flexible Sortierung',
   feature3_desc:
-    'Ordnen Sie Tracks alphabetisch, nach Datum, nach Interpret und Album, zufällig oder per Drag & Drop nach Ihren Wünschen.',
+    'Alphabetisch, nach Datum, nach Interpret und Album, zufällig mit verteilten Interpreten oder per Drag & Drop.',
 
   // Details Section
-  details_title: 'Leistungsstarke Funktionen',
+  details_title: 'Funktionen im Überblick',
 
-  detail1_title: 'Drag & Drop Upload',
+  detail1_title: 'Dateien, Ordner und ZIP-Archive',
   detail1_desc:
-    'Ziehen Sie einfach Ihre MP3-, WAV- oder FLAC-Dateien in den Browser – keine komplizierte Auswahl nötig.',
-  detail2_title: 'Interaktive Trackliste',
+    'Ziehen Sie Einzeldateien, ganze Ordner oder ZIP-Archive ins Fenster. ZIPs werden im Browser entpackt, ohne Umweg über den Computer.',
+  detail2_title: 'Titelliste mit Laufzeiten',
   detail2_desc:
-    'Visualisieren und bearbeiten Sie Ihre Wiedergabeliste in Echtzeit mit unserer Canvas-basierten Oberfläche.',
-  detail3_title: 'Schnelle Tastenkombinationen',
-  detail3_desc:
-    '{mod}+O zum Öffnen, {mod}+S zum Speichern, {mod}+C zum Kopieren – arbeiten Sie wie ein Profi.',
-  detail4_title: 'Theme-Wechsler',
-  detail4_desc: 'Wechseln Sie zwischen hellem und dunklem Design – perfekt für jede Umgebung.',
-  detail5_title: 'Mehrsprachig',
-  detail5_desc: 'Verfügbar auf Deutsch und Englisch – wechseln Sie die Sprache mit einem Klick.',
-  detail6_title: 'Keine Installation',
-  detail6_desc: 'Funktioniert direkt im Browser – kein Download, keine Installation erforderlich.',
+    'Alle Titel mit Laufzeit, Format und Größe in einer Liste. Reihenfolge per Maus ändern, Titel an- und abwählen.',
+  detail3_title: 'Tastenkürzel',
+  detail3_desc: '{mod}+O öffnen, {mod}+S speichern, {mod}+C kopieren, {mod}+Z rückgängig.',
+  detail4_title: 'Interpret, Titel und Laufzeit',
+  detail4_desc: 'Liest ID3-, FLAC- und WAV-Tags und schreibt sie als #EXTINF-Zeilen in die M3U.',
+  detail5_title: 'Vorhandene Playlist öffnen',
+  detail5_desc: 'M3U, M3U8, PLS oder XSPF laden und mit den passenden Dateien weiterbearbeiten.',
+  detail6_title: 'Ohne Installation',
+  detail6_desc:
+    'Läuft im Browser und offline als Web-App. Für Windows gibt es zusätzlich eine Desktop-App.',
 
   // Trust Badges
 
@@ -118,7 +129,7 @@ const de = {
 
   // App Page
   notice_m3u:
-    'Wichtiger Hinweis für M3U/XSPF-Wiedergabelisten: Damit Mediaplayer (VLC, Winamp etc.) die Tracks finden, muss die Wiedergabeliste-Datei im selben Ordner wie Ihre Audio-Dateien gespeichert werden.',
+    'Wichtiger Hinweis für M3U/XSPF-Wiedergabelisten: Damit Mediaplayer (VLC, foobar2000, Autoradios) die Titel finden, speichern Sie die Datei im selben Ordner wie Ihre Audiodateien – oder wählen Sie unter „Pfade in der Wiedergabeliste“ den relativen Pfad bzw. einen Basis-Pfad.',
   main_title: 'Audio Wiedergabeliste Generator',
   subtitle: 'Erstellen Sie professionelle Wiedergabelisten mit modernem Design',
   button_add_files: 'Dateien hinzufügen',
@@ -216,19 +227,19 @@ const de = {
   faq_title: 'Häufig gestellte Fragen (FAQ)',
   faq_q1_title: 'Was ist eine M3U-Datei?',
   faq_q1_text:
-    'Eine M3U-Datei ist eine einfache Textdatei, die die Pfade zu Audio- oder Videodateien auflistet. Sie wird von vielen Mediaplayern (z.B. VLC, Winamp, iTunes) verwendet, um Wiedergabelisten zu organisieren und abzuspielen.',
+    'Eine M3U-Datei ist eine einfache Textdatei, die die Pfade zu Audio- oder Videodateien auflistet. Sie wird von vielen Mediaplayern (z. B. VLC, foobar2000, iTunes) und Autoradios verwendet, um Wiedergabelisten abzuspielen.',
   faq_q9_title: 'Was ist eine XSPF-Datei?',
   faq_q9_text:
-    'XSPF (XML Shareable Wiedergabeliste Format) ist ein moderner, offener Standard für Wiedergabelisten. Im Gegensatz zu M3U ist sie im XML-Format strukturiert, was sie flexibler macht. Sie wird von vielen Playern wie VLC unterstützt und ist ideal, um Wiedergabelisten zwischen verschiedenen Programmen und Systemen auszutauschen.',
+    'XSPF (XML Shareable Playlist Format) ist ein offener Standard für Wiedergabelisten. Im Gegensatz zu M3U ist sie im XML-Format strukturiert, was sie flexibler macht. Sie wird von vielen Playern wie VLC unterstützt und eignet sich, um Wiedergabelisten zwischen verschiedenen Programmen und Systemen auszutauschen.',
   faq_q2_title: 'Welche Audioformate werden unterstützt?',
   faq_q2_text:
     'Der Generator unterstützt die gängigsten Audioformate: <strong>.mp3</strong>, <strong>.wav</strong> und <strong>.flac</strong>. Andere Dateitypen werden ignoriert. ZIP-Archive werden direkt im Browser entpackt und die enthaltenen Audiodateien übernommen.',
   faq_q3_title: 'Werden meine Dateien irgendwo hochgeladen?',
   faq_q3_text:
-    'Nein, absolut nicht. Die gesamte Verarbeitung geschieht ausschliesslich lokal in Ihrem Browser. Ihre Audio-Dateien verlassen zu keinem Zeitpunkt Ihren Computer.',
-  faq_q4_title: 'Warum sind die Pfade in der Wiedergabeliste nur die Dateinamen?',
+    'Nein. Die gesamte Verarbeitung geschieht ausschließlich lokal in Ihrem Browser. Ihre Audiodateien verlassen zu keinem Zeitpunkt Ihr Gerät.',
+  faq_q4_title: 'Wo muss die gespeicherte M3U-Datei liegen?',
   faq_q4_text:
-    'Das Tool verwendet bewusst relative Pfade (nur den Dateinamen). Darum müssen Sie die Wiedergabeliste-Datei im selben Ordner wie Ihre Musik speichern. Dadurch funktioniert die Wiedergabeliste auch dann noch, wenn Sie den gesamten Ordner auf einen anderen Computer verschieben.',
+    'Browser geben aus Sicherheitsgründen den vollständigen Pfad einer Datei (z. B. <code>D:\\Musik\\Album\\</code>) nicht preis. Unter „Pfade in der Wiedergabeliste“ wählen Sie deshalb eine von drei Varianten:<br><strong>Dateiname</strong> (Standard): Die Playlist enthält nur <code>Titel.mp3</code>. Speichern Sie die M3U im selben Ordner wie die Musik.<br><strong>Relativer Pfad</strong>: Wenn Sie einen Ordner mit Unterordnern hinzugefügt haben, steht der Pfad ab diesem Ordner in der Liste (z. B. <code>CD1/01.mp3</code>). Die M3U gehört dann in diesen obersten Ordner.<br><strong>Basis-Pfad oder URL</strong>: Tragen Sie z. B. <code>D:\\Musik\\</code> oder eine Web-Adresse ein. Dann stehen vollständige Pfade in der Liste, und der Speicherort ist egal, solange die Musik dort bleibt.<br>Interpret, Titel und Laufzeit stehen als <code>#EXTINF</code>-Zeilen in der M3U, sobald die Tags gelesen sind. Für Autoradios legen Sie M3U und Musik am besten auf denselben USB-Stick und wählen „Dateiname“ oder „Relativer Pfad“.',
   faq_q5_title: 'Wofür ist das JSON-Format gut?',
   faq_q5_text:
     'JSON ist ein Datenformat, das oft von Entwicklern oder in Webanwendungen verwendet wird. Sie könnten eine JSON-Wiedergabeliste z.B. nutzen, um die Trackliste auf einer Webseite dynamisch anzuzeigen oder in einem eigenen Softwareprojekt zu verarbeiten. Für normale Mediaplayer sind M3U oder XSPF die bessere Wahl.',
@@ -376,11 +387,11 @@ const de = {
   shortcut_question_desc: 'Dieses Panel öffnen / schließen',
 
   // Format descriptions (shown below format tabs)
-  format_desc_m3u: 'Kompatibel mit VLC, Winamp, Foobar2000 und den meisten Mediaplayern.',
+  format_desc_m3u:
+    'Kompatibel mit VLC, foobar2000, vielen Autoradios und den meisten Mediaplayern.',
   format_desc_m3u8:
     'M3U in UTF-8 – bewahrt Umlaute und Sonderzeichen, ideal für moderne Player und Streaming.',
-  format_desc_pls:
-    'Weit verbreitetes Format – kompatibel mit VLC, Winamp, foobar2000 und Internetradio.',
+  format_desc_pls: 'Weit verbreitetes Format – kompatibel mit VLC, foobar2000 und Internetradio.',
   format_desc_txt:
     'Einfache Textliste mit einem Dateinamen pro Zeile – universell für Skripte und USB-Sticks.',
   format_desc_cue:
@@ -450,7 +461,7 @@ const de = {
   // Landing Page – KodiniTools Section
   landing_tools_title: 'Weitere KodiniTools für Ihre Musik',
   landing_tools_subtitle:
-    'Kostenlose Browser-Tools, die den Wiedergabeliste Generator perfekt ergänzen – ohne Upload, ohne Registrierung.',
+    'Kostenlose Browser-Tools, die zum Wiedergabeliste Generator passen – ohne Upload, ohne Registrierung.',
   landing_tool_playlist_converter_title: 'Audio Wiedergabeliste Konverter',
   landing_tool_playlist_converter_desc:
     'Konvertieren Sie bestehende Wiedergabelisten zwischen M3U, XSPF und JSON – ideal, um erstellte Wiedergabelisten für andere Player anzupassen.',

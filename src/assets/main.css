@@ -68,6 +68,12 @@ body {
     color var(--ds-duration-slow) var(--ds-ease);
 }
 
+/* Code-Schnipsel (z. B. Pfade in der FAQ): Browser-Standard wäre Monospace,
+   erlaubt ist nur Supreme (--ds-font-mono zeigt auf Supreme). */
+:is(code, kbd, samp, pre) {
+  font-family: var(--ds-font-mono);
+}
+
 /* === Platz für die App vor dem Mounten (CLS) ===
    #app ist bis zum Mounten von Vue leer; der SSI-Footer stünde beim ersten
    Paint direkt unter der Navigation und würde danach aus dem Viewport

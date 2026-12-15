@@ -42,8 +42,16 @@
 
   const { t } = useTranslation()
 
-  /** Auswahl der sechs wichtigsten Fragen; alle neun stehen auf der FAQ-Seite. */
-  const QUESTION_KEYS = ['faq_q1', 'faq_q2', 'faq_q3', 'faq_q6', 'faq_q7', 'faq_q8'] as const
+  /** Auswahl der sieben wichtigsten Fragen; alle neun stehen auf der FAQ-Seite. */
+  const QUESTION_KEYS = [
+    'faq_q1',
+    'faq_q2',
+    'faq_q4',
+    'faq_q3',
+    'faq_q6',
+    'faq_q7',
+    'faq_q8',
+  ] as const
   type QuestionKey = (typeof QUESTION_KEYS)[number]
 
   const open = ref(new Set<QuestionKey>())

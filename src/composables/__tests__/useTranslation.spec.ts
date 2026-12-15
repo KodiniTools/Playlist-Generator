@@ -101,8 +101,6 @@ describe('useTranslation', () => {
     const { t, setLanguage } = useTranslation()
     expect(t.value('shortcut_save')).toBe('Speichern (Strg+S)')
     setLanguage('en')
-    expect(t.value('detail3_desc')).toBe(
-      'Ctrl+O to open, Ctrl+S to save, Ctrl+C to copy – work like a pro.',
-    )
+    expect(t.value('detail3_desc')).toBe('Ctrl+O open, Ctrl+S save, Ctrl+C copy, Ctrl+Z undo.')
   })
 })
