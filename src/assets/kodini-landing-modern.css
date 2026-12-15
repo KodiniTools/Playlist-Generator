@@ -160,7 +160,7 @@ body .landing-page .hero-image {
 }
 
 /* === Sektionen: abwechselnd Panel- und Seitenfläche === */
-body .landing-page :is(.features, .benefits, .faq, .tools-section) {
+body .landing-page :is(.howto, .features, .benefits, .faq, .tools-section) {
   padding-block: clamp(var(--ds-space-8), 5vw, var(--ds-space-16));
 }
 
@@ -171,7 +171,7 @@ body .landing-page :is(.features, .faq) {
 }
 
 /* Anker-Ziele unter der externen Navigation */
-body .landing-page :is(.features, .faq, .tools-section) {
+body .landing-page :is(.howto, .features, .faq, .tools-section) {
   scroll-margin-top: var(--external-nav-height, 0px);
 }
 
@@ -198,13 +198,13 @@ body .landing-page .section-lead {
 }
 
 /* === Karten === */
-body .landing-page :is(.features-grid, .benefits-grid, .tools-cards) {
+body .landing-page :is(.howto-steps, .features-grid, .benefits-grid, .tools-cards) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: var(--ds-gap);
 }
 
-body .landing-page :is(.feature-card, .benefit-card, .tool-link-card) {
+body .landing-page :is(.howto-step, .feature-card, .benefit-card, .tool-link-card) {
   padding: var(--ds-space-5);
   border: var(--ds-border-width) solid var(--ds-border);
   border-radius: var(--ds-radius-lg);
@@ -212,7 +212,7 @@ body .landing-page :is(.feature-card, .benefit-card, .tool-link-card) {
   transition: border-color var(--ds-duration) var(--ds-ease);
 }
 
-body .landing-page :is(.feature-card, .benefit-card, .tool-link-card):hover {
+body .landing-page :is(.howto-step, .feature-card, .benefit-card, .tool-link-card):hover {
   border-color: var(--ds-border-strong);
 }
 
@@ -234,7 +234,7 @@ body .landing-page .feature-icon svg {
   height: var(--ds-icon-md);
 }
 
-body .landing-page :is(.feature-card, .benefit-card, .tool-link-card) h3 {
+body .landing-page :is(.howto-step, .feature-card, .benefit-card, .tool-link-card) h3 {
   margin: 0 0 var(--ds-space-2);
   font-size: var(--ds-text-lg);
   font-weight: var(--ds-weight-semibold);
@@ -242,10 +242,32 @@ body .landing-page :is(.feature-card, .benefit-card, .tool-link-card) h3 {
   color: var(--ds-text);
 }
 
-body .landing-page :is(.feature-card, .benefit-card, .tool-link-card) p {
+body .landing-page :is(.howto-step, .feature-card, .benefit-card, .tool-link-card) p {
   margin: 0;
   font-size: var(--ds-text-md);
   color: var(--ds-text-2);
+}
+
+/* === So funktioniert's: nummerierte Schritte === */
+body .landing-page .howto-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body .landing-page .howto-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-control-lg);
+  height: var(--ds-control-lg);
+  margin-bottom: var(--ds-space-3);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-accent-fill);
+  color: var(--ds-on-accent);
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-bold);
+  font-variant-numeric: tabular-nums;
 }
 
 /* === Weitere KodiniTools: Karte ist ein Link === */
@@ -395,7 +417,7 @@ body .landing-page .faq-answer p {
     height: var(--ds-row-height);
   }
 
-  body .landing-page :is(.feature-card, .benefit-card, .tool-link-card) {
+  body .landing-page :is(.howto-step, .feature-card, .benefit-card, .tool-link-card) {
     padding: var(--ds-space-4);
   }
 }
@@ -403,7 +425,15 @@ body .landing-page .faq-answer p {
 @media (prefers-reduced-motion: reduce) {
   body
     .landing-page
-    :is(.btn-hero, .feature-card, .benefit-card, .tool-link-card, .faq-item, .faq-question) {
+    :is(
+      .btn-hero,
+      .howto-step,
+      .feature-card,
+      .benefit-card,
+      .tool-link-card,
+      .faq-item,
+      .faq-question
+    ) {
     transition: none;
   }
 }

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
+import { nextTick } from 'vue'
 import LandingPage from '../LandingPage.vue'
 import { useTranslation } from '../../composables/useTranslation'
 import { PAGE_LINKS, mountPage } from './pageTestUtils'
@@ -73,11 +74,12 @@ describe('LandingPage – Aufbau nach dem Vorbild Audio Normalizer', () => {
     useTranslation().setLanguage('de')
   })
 
-  it('hat die Sektionen Hero, Funktionen, Vorteile, FAQ und weitere Tools in dieser Reihenfolge', () => {
+  it('hat die Sektionen Hero, So funktioniert’s, Funktionen, Vorteile, FAQ und weitere Tools in dieser Reihenfolge', () => {
     const wrapper = mountLandingPage()
     const sections = wrapper.findAll('.landing-page > section')
     expect(sections.map((section) => section.classes()[0])).toEqual([
       'hero',
+      'howto',
       'features',
       'benefits',
       'faq',
@@ -86,7 +88,8 @@ describe('LandingPage – Aufbau nach dem Vorbild Audio Normalizer', () => {
     expect(wrapper.findAll('h1')).toHaveLength(1)
     expect(wrapper.findAll('.feature-card')).toHaveLength(6)
     expect(wrapper.findAll('.benefit-card')).toHaveLength(3)
-    expect(wrapper.findAll('.faq-item')).toHaveLength(6)
+    expect(wrapper.findAll('.faq-item')).toHaveLength(7)
+    expect(wrapper.findAll('.howto-step')).toHaveLength(3)
   })
 
   it('färbt im Titel nur das letzte Wort blau, der Titeltext bleibt vollständig', async () => {
@@ -137,5 +140,27 @@ describe('LandingPage – Aufbau nach dem Vorbild Audio Normalizer', () => {
 
     await button.trigger('click')
     expect(button.attributes('aria-expanded')).toBe('false')
+  })
+
+  it('erklärt Ablauf und Pfade ohne Floskeln, in beiden Sprachen', async () => {
+    const wrapper = mountLandingPage()
+    const steps = () => wrapper.findAll('.howto-step h3').map((h) => h.text())
+    expect(steps()).toEqual(['Dateien hinzufügen', 'Ordnen', 'Speichern'])
+    expect(wrapper.text()).not.toMatch(/Canvas|Winamp|wie ein Profi|perfekt/)
+    expect(wrapper.text()).toContain('ZIP')
+
+    const pathQuestion = wrapper.findAll('.faq-item')[2]!
+    expect(pathQuestion.get('.faq-question').text()).toContain(
+      'Wo muss die gespeicherte M3U-Datei liegen?',
+    )
+    await pathQuestion.get('.faq-question').trigger('click')
+    const answer = pathQuestion.get('.faq-answer')
+    expect(answer.text()).toContain('Relativer Pfad')
+    expect(answer.html()).toContain('D:\\Musik\\Album\\')
+
+    useTranslation().setLanguage('en')
+    await nextTick()
+    expect(steps()).toEqual(['Add files', 'Arrange', 'Save'])
+    expect(wrapper.text()).not.toMatch(/Canvas|Winamp|like a pro|perfect/)
   })
 })

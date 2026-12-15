@@ -66,41 +66,53 @@ const en: Record<TranslationKey, string> = {
 
   // Landing Page - Hero
   hero_title: 'Audio Playlist Generator',
-  hero_subtitle: 'Create an M3U playlist in seconds, right in your browser',
+  hero_subtitle: 'Create M3U playlists in your browser – no upload, no sign-up',
   hero_description:
-    'Transform your local audio files into perfectly organized playlists. Supports M3U, XSPF, and JSON – free and 100% local in your browser.',
+    'Turn MP3, WAV and FLAC files, whole folders or ZIP archives into a sorted playlist for media players, car stereos or DJ software. Export as M3U, M3U8, PLS, XSPF, CSV, JSON and more. Everything runs locally on your device.',
   hero_cta: 'Get Started',
   hero_image_alt:
     'Audio Playlist Generator: file list with durations and the finished M3U playlist',
-  benefits_title: 'Why the Audio Playlist Generator?',
+
+  // Landing Page - So funktioniert's
+  howto_title: 'How it works',
+  howto_step1_title: 'Add files',
+  howto_step1_desc: 'Drag in MP3, WAV or FLAC files, a folder or a ZIP archive.',
+  howto_step2_title: 'Arrange',
+  howto_step2_desc:
+    'Alphabetically, by date, by artist and album, shuffled or by drag & drop. Durations and tags are read automatically.',
+  howto_step3_title: 'Save',
+  howto_step3_desc:
+    'As M3U (VLC, car stereo, MP3 player), XSPF, CSV, JSON and more. Put the M3U in your music folder, see the FAQ for details.',
+  benefits_title: 'What the generator does',
 
   // Feature Cards
   feature1_title: 'Multiple Formats',
   feature1_desc:
-    'Export your playlists to M3U, XSPF, or JSON – compatible with VLC, Winamp, iTunes, and more.',
-  feature2_title: '100% Private',
-  feature2_desc:
-    'All files are processed locally. No uploads, no servers – your music stays on your device.',
+    'M3U, M3U8, PLS, XSPF, CSV, JSON and more. M3U plays in VLC, foobar2000, many car stereos and DJ software with M3U import.',
+  feature2_title: 'Runs locally',
+  feature2_desc: 'Files are read in your browser and never uploaded.',
   feature3_title: 'Flexible Sorting',
   feature3_desc:
-    'Arrange tracks alphabetically, by date, by artist and album, randomly, or drag & drop to your preference.',
+    'Alphabetical, by date, by artist and album, shuffled with artists spread out, or by drag & drop.',
 
   // Details Section
-  details_title: 'Powerful Features',
+  details_title: 'Features at a glance',
 
-  detail1_title: 'Drag & Drop Upload',
+  detail1_title: 'Files, folders and ZIP archives',
   detail1_desc:
-    'Simply drag your MP3, WAV, or FLAC files into the browser – no complicated selection needed.',
-  detail2_title: 'Interactive Track List',
-  detail2_desc: 'Visualize and edit your playlist in real-time with our canvas-based interface.',
-  detail3_title: 'Fast Keyboard Shortcuts',
-  detail3_desc: '{mod}+O to open, {mod}+S to save, {mod}+C to copy – work like a pro.',
-  detail4_title: 'Theme Switcher',
-  detail4_desc: 'Switch between light and dark design – perfect for any environment.',
-  detail5_title: 'Multilingual',
-  detail5_desc: 'Available in German and English – switch languages with one click.',
-  detail6_title: 'No Installation',
-  detail6_desc: 'Works directly in the browser – no download, no installation required.',
+    'Drop single files, whole folders or ZIP archives. ZIPs are unpacked in the browser, no extracting first.',
+  detail2_title: 'Track list with durations',
+  detail2_desc:
+    'Every track with duration, format and size in one list. Reorder with the mouse, tick tracks on or off.',
+  detail3_title: 'Keyboard shortcuts',
+  detail3_desc: '{mod}+O open, {mod}+S save, {mod}+C copy, {mod}+Z undo.',
+  detail4_title: 'Artist, title and duration',
+  detail4_desc: 'Reads ID3, FLAC and WAV tags and writes them as #EXTINF lines into the M3U.',
+  detail5_title: 'Open an existing playlist',
+  detail5_desc: 'Load M3U, M3U8, PLS or XSPF and keep editing it with the matching files.',
+  detail6_title: 'No installation',
+  detail6_desc:
+    'Runs in the browser and offline as a web app. A Windows desktop app is also available.',
 
   // Trust Badges
 
@@ -113,7 +125,7 @@ const en: Record<TranslationKey, string> = {
 
   // App Page
   notice_m3u:
-    'Important Notice for M3U/XSPF Playlists: For media players (VLC, Winamp, etc.) to find the tracks, the playlist file must be saved in the same folder as your audio files.',
+    'Important notice for M3U/XSPF playlists: for media players (VLC, foobar2000, car stereos) to find the tracks, save the file in the same folder as your audio files – or choose the relative path or a base path under "Paths in the playlist".',
   main_title: 'Audio Playlist Generator',
   subtitle: 'Create professional playlists with a modern design',
   button_add_files: 'Add Files',
@@ -210,19 +222,19 @@ const en: Record<TranslationKey, string> = {
   faq_title: 'Frequently Asked Questions (FAQ)',
   faq_q1_title: 'What is an M3U file?',
   faq_q1_text:
-    'An M3U file is a plain text file that lists the paths to audio or video files. It is used by many media players (e.g., VLC, Winamp, iTunes) to organize and play playlists.',
+    'An M3U file is a plain text file that lists the paths to audio or video files. Many media players (e.g. VLC, foobar2000, iTunes) and car stereos use it to play playlists.',
   faq_q9_title: 'What is an XSPF file?',
   faq_q9_text:
-    'XSPF (XML Shareable Playlist Format) is a modern, open standard for playlists. Unlike M3U, it is structured in XML format, which makes it more flexible. It is supported by many players like VLC and is ideal for sharing playlists between different programs and systems.',
+    'XSPF (XML Shareable Playlist Format) is an open standard for playlists. Unlike M3U, it is structured as XML, which makes it more flexible. Many players such as VLC support it, and it works well for sharing playlists between programs and systems.',
   faq_q2_title: 'Which audio formats are supported?',
   faq_q2_text:
     'The generator supports the most common audio formats: <strong>.mp3</strong>, <strong>.wav</strong>, and <strong>.flac</strong>. Other file types will be ignored. ZIP archives are extracted right in the browser and the audio files inside are added.',
   faq_q3_title: 'Are my files uploaded anywhere?',
   faq_q3_text:
-    'No, absolutely not. All processing happens exclusively locally in your browser. Your audio files never leave your computer.',
-  faq_q4_title: 'Why are the paths in the playlist just the filenames?',
+    'No. All processing happens locally in your browser. Your audio files never leave your device.',
+  faq_q4_title: 'Where do I save the M3U file?',
   faq_q4_text:
-    'The tool intentionally uses relative paths (just the filename). This is why you need to save the playlist file in the same folder as your music. This allows the playlist to work even if you move the entire folder to another computer.',
+    'For security reasons, browsers don\'t reveal a file\'s full path (such as <code>D:\\Music\\Album\\</code>). Under "Paths in the playlist" you choose one of three options:<br><strong>File name</strong> (default): the playlist only contains <code>Track.mp3</code>. Save the M3U in the same folder as the music.<br><strong>Relative path</strong>: if you added a folder with subfolders, the path from that folder is used (e.g. <code>CD1/01.mp3</code>). Save the M3U in that top folder.<br><strong>Base path or URL</strong>: enter e.g. <code>D:\\Music\\</code> or a web address. The playlist then holds full paths and can be saved anywhere, as long as the music stays put.<br>Artist, title and duration are written as <code>#EXTINF</code> lines once the tags are read. For car stereos, keep the M3U and the music on the same USB stick and use "File name" or "Relative path".',
   faq_q5_title: 'What is the JSON format good for?',
   faq_q5_text:
     'JSON is a data format often used by developers or in web applications. You could use a JSON playlist to dynamically display the track list on a website or to process it in your own software project. For regular media players, M3U or XSPF is the better choice.',
@@ -370,11 +382,10 @@ const en: Record<TranslationKey, string> = {
   shortcut_question_desc: 'Open / close this panel',
 
   // Format descriptions (shown below format tabs)
-  format_desc_m3u: 'Compatible with VLC, Winamp, Foobar2000 and most media players.',
+  format_desc_m3u: 'Compatible with VLC, foobar2000, many car stereos and most media players.',
   format_desc_m3u8:
     'M3U in UTF-8 – preserves accents and special characters, ideal for modern players and streaming.',
-  format_desc_pls:
-    'Widely supported format – works with VLC, Winamp, foobar2000 and internet radio.',
+  format_desc_pls: 'Widely supported format – works with VLC, foobar2000 and internet radio.',
   format_desc_txt:
     'Simple text list with one filename per line – universal for scripts and USB sticks.',
   format_desc_cue:
@@ -443,7 +454,7 @@ const en: Record<TranslationKey, string> = {
   // Landing Page – KodiniTools Section
   landing_tools_title: 'More KodiniTools for Your Music',
   landing_tools_subtitle:
-    'Free browser tools that perfectly complement the Playlist Generator – no upload, no registration.',
+    'Free browser tools that go well with the Playlist Generator – no upload, no registration.',
   landing_tool_playlist_converter_title: 'Audio Playlist Converter',
   landing_tool_playlist_converter_desc:
     'Convert existing playlists between M3U, XSPF and JSON – ideal for adapting your generated playlists to other players.',
