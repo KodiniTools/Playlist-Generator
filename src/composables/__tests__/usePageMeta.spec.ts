@@ -104,7 +104,7 @@ describe('usePageMeta', () => {
     await new Promise((r) => setTimeout(r))
     expect(router.currentRoute.value.query.lang).toBe('en')
     expect(canonical()).toBe('https://kodinitools.com/playlist_generator/?lang=en')
-    expect(document.title).toBe('M3U Playlist Creator – Free Online Playlist Maker | KodiniTools')
+    expect(document.title).toBe('MP3 Playlist Maker – Create M3U Playlists Free | KodiniTools')
     wrapper.unmount()
   })
 })

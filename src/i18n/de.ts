@@ -53,9 +53,9 @@ const de = {
     'Die App nutzt die WebView2-Laufzeit, die unter Windows 10 und 11 meist schon installiert ist. Fehlt sie, lädt der Installer sie automatisch nach.',
 
   // Seitentitel und Beschreibung (document.title, meta description)
-  meta_title_landing: 'M3U Playlist erstellen – Wiedergabeliste Generator | KodiniTools',
+  meta_title_landing: 'M3U-Playlist aus MP3 erstellen – kostenlos online | KodiniTools',
   meta_description_landing:
-    'M3U Playlist erstellen aus MP3-, WAV- und FLAC-Dateien, auch als M3U8, PLS, XSPF, JSON oder CSV. Kostenlos, lokal im Browser, ohne Upload.',
+    'M3U-Playlist erstellen aus MP3-, WAV- und FLAC-Dateien, auch als M3U8, PLS, XSPF, CSV oder JSON. Kostenlos online, lokal im Browser, ohne Upload.',
   meta_title_app: 'Wiedergabeliste erstellen – Audio Wiedergabeliste Generator',
   meta_description_app:
     'Audiodateien hinzufügen, sortieren und als M3U, PLS, XSPF, JSON oder CSV speichern. Mit Laufzeiten, Metadaten und Entwürfen, direkt im Browser.',
