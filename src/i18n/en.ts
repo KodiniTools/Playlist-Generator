@@ -66,7 +66,9 @@ const en: Record<TranslationKey, string> = {
 
   // Landing Page - Hero
   hero_title: 'Audio Playlist Generator',
-  hero_subtitle: 'Create M3U playlists in your browser – no upload, no sign-up',
+  /** Visible H1 of the landing page: carries the search terms M3U and MP3 (GSC 12/2026). */
+  hero_h1: 'Create M3U Playlists from MP3 Files',
+  hero_subtitle: 'Audio Playlist Generator – in your browser, no upload, no sign-up',
   hero_description:
     'Turn MP3, WAV and FLAC files, whole folders or ZIP archives into a sorted playlist for media players, car stereos or DJ software. Export as M3U, M3U8, PLS, XSPF, CSV, JSON and more. Everything runs locally on your device.',
   hero_cta: 'Get Started',

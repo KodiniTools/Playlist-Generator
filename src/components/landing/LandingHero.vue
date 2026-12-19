@@ -40,7 +40,7 @@
 
   /** Titel in zwei Farben: alles vor dem letzten Wort in Gold, das letzte Wort in Logo-Blau. */
   const titleSplit = computed(() => {
-    const title = t.value('hero_title')
+    const title = t.value('hero_h1')
     const cut = title.lastIndexOf(' ')
     return cut === -1
       ? { head: '', last: title }

@@ -9,7 +9,10 @@ const tokens = JSON.parse(
 const PAGES: ReadonlyArray<{ path: string; heading: Record<Locale, string> }> = [
   {
     path: './',
-    heading: { de: 'Audio Wiedergabeliste Generator', en: 'Audio Playlist Generator' },
+    heading: {
+      de: 'M3U-Playlist aus MP3-Dateien erstellen',
+      en: 'Create M3U Playlists from MP3 Files',
+    },
   },
   {
     path: './app',
@@ -81,7 +84,7 @@ test('Navigation im Header wechselt die Seiten', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Playlist Generator für Windows')
   await nav.getByRole('link', { name: 'Startseite' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Audio Wiedergabeliste Generator',
+    'M3U-Playlist aus MP3-Dateien erstellen',
   )
 })
 
