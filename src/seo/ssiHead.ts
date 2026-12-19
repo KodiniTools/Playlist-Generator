@@ -101,7 +101,7 @@ export function ldChunks(limit: number = SSI_VALUE_LIMIT): string[] {
     {
       title: 'meta_title_landing',
       description: mark('description') as TranslationKey,
-      h1: 'hero_title',
+      h1: 'hero_h1',
       path: '/',
       schema: {
         type: mark('type') as 'WebApplication',

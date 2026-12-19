@@ -35,7 +35,7 @@ export const PAGES: Readonly<Record<string, PageMeta>> = {
   landing: {
     title: 'meta_title_landing',
     description: 'meta_description_landing',
-    h1: 'hero_title',
+    h1: 'hero_h1',
     path: '/',
     schema: WEB_APP,
   },

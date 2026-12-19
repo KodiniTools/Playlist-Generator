@@ -65,7 +65,7 @@ describe('LandingPage – Kopfleiste', () => {
     const links = wrapper.findAll('header.app-header a.app-header__link')
     expect(links.map((link) => link.attributes('href'))).toEqual(PAGE_LINKS)
     expect(wrapper.find('.page-header').exists()).toBe(false)
-    expect(wrapper.get('.hero-title').text()).toBe('Audio Wiedergabeliste Generator')
+    expect(wrapper.get('.hero-title').text()).toBe('M3U-Playlist aus MP3-Dateien erstellen')
   })
 })
 
@@ -95,13 +95,13 @@ describe('LandingPage – Aufbau nach dem Vorbild Audio Normalizer', () => {
   it('färbt im Titel nur das letzte Wort blau, der Titeltext bleibt vollständig', async () => {
     const wrapper = mountLandingPage()
     const title = () => wrapper.get('h1.hero-title')
-    expect(title().text()).toBe('Audio Wiedergabeliste Generator')
-    expect(title().get('.hero-title-accent').text()).toBe('Generator')
+    expect(title().text()).toBe('M3U-Playlist aus MP3-Dateien erstellen')
+    expect(title().get('.hero-title-accent').text()).toBe('erstellen')
 
     useTranslation().setLanguage('en')
     await wrapper.vm.$nextTick()
-    expect(title().text()).toBe('Audio Playlist Generator')
-    expect(title().get('.hero-title-accent').text()).toBe('Generator')
+    expect(title().text()).toBe('Create M3U Playlists from MP3 Files')
+    expect(title().get('.hero-title-accent').text()).toBe('Files')
   })
 
   it('führt im Hero mit genau einem Button zur App', () => {

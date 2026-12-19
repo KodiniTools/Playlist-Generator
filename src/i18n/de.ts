@@ -69,7 +69,10 @@ const de = {
 
   // Landing Page - Hero
   hero_title: 'Audio Wiedergabeliste Generator',
-  hero_subtitle: 'M3U-Playlist erstellen – direkt im Browser, ohne Upload und Registrierung',
+  /** Sichtbare H1 der Startseite: trägt die Suchbegriffe M3U und MP3 (GSC 12/2026). */
+  hero_h1: 'M3U-Playlist aus MP3-Dateien erstellen',
+  hero_subtitle:
+    'Audio Wiedergabeliste Generator – direkt im Browser, ohne Upload und Registrierung',
   hero_description:
     'Aus MP3-, WAV- und FLAC-Dateien, ganzen Ordnern oder ZIP-Archiven entsteht eine geordnete Wiedergabeliste für Mediaplayer, Autoradio oder DJ-Software. Export als M3U, M3U8, PLS, XSPF, CSV, JSON und weitere Formate. Alles läuft lokal auf Ihrem Gerät.',
   hero_cta: 'Jetzt starten',
