@@ -10,30 +10,35 @@
         <RouterLink to="/app" class="btn-hero">{{ t('hero_cta') }} →</RouterLink>
       </div>
       <figure class="hero-media">
-        <img
-          :key="heroImageSrc"
-          :src="heroImageSrc"
-          :alt="t('hero_image_alt')"
+        <video
+          :key="heroVideoSrc"
+          ref="video"
+          :src="heroVideoSrc"
+          :poster="heroImageSrc"
+          :aria-label="t('hero_image_alt')"
           :width="LANDING_IMAGE_WIDTH"
           :height="LANDING_IMAGE_HEIGHT"
-          class="hero-image"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
+          class="hero-video"
+          role="img"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        ></video>
       </figure>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue'
+  import { computed, nextTick, onMounted, ref, watch } from 'vue'
   import { RouterLink } from 'vue-router'
   import { useTranslation } from '../../composables/useTranslation'
   import {
     LANDING_IMAGE_HEIGHT,
     LANDING_IMAGE_WIDTH,
     landingImageSrc,
+    landingVideoSrc,
   } from '../../utils/landingImage'
 
   const { t, currentLanguage } = useTranslation()
@@ -53,4 +58,18 @@
   const heroImageSrc = computed(() =>
     landingImageSrc(currentLanguage.value, import.meta.env.BASE_URL),
   )
+  const heroVideoSrc = computed(() =>
+    landingVideoSrc(currentLanguage.value, import.meta.env.BASE_URL),
+  )
+
+  /** Stummes Video als Schleife; bei reduzierter Bewegung bleibt das Poster stehen. */
+  const video = ref<HTMLVideoElement | null>(null)
+  function play() {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    // Autoplay kann der Browser verweigern; das Poster bleibt dann einfach stehen.
+    video.value?.play()?.catch(() => {})
+  }
+  onMounted(play)
+  // Sprachwechsel erzeugt ein neues Video-Element (:key): neu starten
+  watch(heroVideoSrc, () => nextTick(play))
 </script>

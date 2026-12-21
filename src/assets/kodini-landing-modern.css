@@ -152,7 +152,7 @@ body .landing-page .hero-media {
   box-shadow: var(--ds-shadow-overlay);
 }
 
-body .landing-page .hero-image {
+body .landing-page :is(.hero-image, .hero-video) {
   display: block;
   width: 100%;
   height: auto;

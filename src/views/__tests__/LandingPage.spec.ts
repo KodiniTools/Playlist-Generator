@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { nextTick } from 'vue'
 import LandingPage from '../LandingPage.vue'
 import { useTranslation } from '../../composables/useTranslation'
@@ -113,17 +113,25 @@ describe('LandingPage – Aufbau nach dem Vorbild Audio Normalizer', () => {
     expect(links[0]?.text()).toBe(`${t.value('hero_cta')} →`)
   })
 
-  it('zeigt das Hero-Bild der Sprache mit festen Maßen (kein Layout-Shift)', async () => {
+  it('zeigt das stumme Hero-Video der Sprache mit Poster und festen Maßen (kein Layout-Shift)', async () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
     const wrapper = mountLandingPage()
-    const image = () => wrapper.get('.hero-media img')
-    expect(image().attributes('src')).toMatch(/playlist-generator-landingpage-de\.webp$/)
-    expect(image().attributes('width')).toBe('1600')
-    expect(image().attributes('height')).toBe('900')
-    expect(image().attributes('alt')).toBe(useTranslation().t.value('hero_image_alt'))
+    const video = () => wrapper.get('.hero-media video')
+    expect(video().attributes('src')).toMatch(/playlist-generator-landingpage-de\.mp4$/)
+    expect(video().attributes('poster')).toMatch(/playlist-generator-landingpage-de\.webp$/)
+    expect(video().attributes('width')).toBe('1280')
+    expect(video().attributes('height')).toBe('720')
+    expect(video().attributes()).toHaveProperty('loop')
+    expect(video().attributes()).toHaveProperty('playsinline')
+    expect((video().element as HTMLVideoElement).muted).toBe(true)
+    expect(video().attributes('aria-label')).toBe(useTranslation().t.value('hero_image_alt'))
+    expect(play).toHaveBeenCalled()
 
     useTranslation().setLanguage('en')
     await wrapper.vm.$nextTick()
-    expect(image().attributes('src')).toMatch(/playlist-generator-landingpage-en\.webp$/)
+    expect(video().attributes('src')).toMatch(/playlist-generator-landingpage-en\.mp4$/)
+    expect(video().attributes('poster')).toMatch(/playlist-generator-landingpage-en\.webp$/)
+    play.mockRestore()
   })
 
   it('klappt FAQ-Antworten per Button auf und zu (aria-expanded)', async () => {
