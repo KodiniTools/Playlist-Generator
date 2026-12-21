@@ -5,9 +5,12 @@
  * - Seitenaufrufe: zuerst Netzwerk (aktueller Stand), offline aus dem Cache.
  * - Gehashte Vite-Assets (/assets/): Cache zuerst, sie ändern sich nie.
  * - Sonstiges (Icons, Fonts, SSI-Partials): Cache sofort, im Hintergrund erneuern.
- * - Installer unter downloads/: immer direkt vom Server, nie im Cache.
+ * - Installer unter downloads/ und Videos: immer direkt vom Server, nie im Cache.
+ *
+ * CACHE erhöhen, wenn alte Einträge verschwinden müssen: beim Aktivieren
+ * werden alle anderen Caches gelöscht.
  */
-const CACHE = 'playlist-generator-v1'
+const CACHE = 'playlist-generator-v2'
 const SCOPE = new URL(self.registration.scope).pathname
 const SHELL = SCOPE + 'app'
 
@@ -90,6 +93,10 @@ self.addEventListener('fetch', (event) => {
   // Installer der Windows-App (downloads/): nie zwischenspeichern, sonst
   // bekäme man nach einem neuen Release weiter die alte Datei aus dem Cache
   if (url.pathname.startsWith(SCOPE + 'downloads/')) return
+  // Videos (Hero der Landingpage): der Browser lädt sie mit Range-Anfragen.
+  // Eine ganze Datei aus dem Cache als Antwort darauf spielt Safari nicht ab,
+  // und ein Video im Cache kostet nur Speicher. Darum immer am Cache vorbei.
+  if (request.destination === 'video' || url.pathname.endsWith('.mp4')) return
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request))

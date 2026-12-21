@@ -54,13 +54,9 @@
   const titleHead = computed(() => titleSplit.value.head)
   const titleLast = computed(() => titleSplit.value.last)
 
-  /** Hero-Bild folgt der UI-Sprache (DE/EN). */
-  const heroImageSrc = computed(() =>
-    landingImageSrc(currentLanguage.value, import.meta.env.BASE_URL),
-  )
-  const heroVideoSrc = computed(() =>
-    landingVideoSrc(currentLanguage.value, import.meta.env.BASE_URL),
-  )
+  /** Poster und Video folgen der UI-Sprache (DE/EN). */
+  const heroImageSrc = computed(() => landingImageSrc(currentLanguage.value))
+  const heroVideoSrc = computed(() => landingVideoSrc(currentLanguage.value))
 
   /** Stummes Video als Schleife; bei reduzierter Bewegung bleibt das Poster stehen. */
   const video = ref<HTMLVideoElement | null>(null)
