@@ -87,6 +87,8 @@ describe('LandingPage – Aufbau nach dem Vorbild Audio Normalizer', () => {
     ])
     expect(wrapper.findAll('h1')).toHaveLength(1)
     expect(wrapper.findAll('.feature-card')).toHaveLength(6)
+    // Funktionskarten ohne Symbole (Kodini 2026-12-21)
+    expect(wrapper.findAll('.features .feature-card svg, .features .feature-icon')).toHaveLength(0)
     expect(wrapper.findAll('.benefit-card')).toHaveLength(3)
     expect(wrapper.findAll('.faq-item')).toHaveLength(7)
     expect(wrapper.findAll('.howto-step')).toHaveLength(3)
