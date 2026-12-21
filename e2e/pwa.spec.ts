@@ -43,7 +43,7 @@ test('lädt die App nach dem ersten Besuch auch offline', async ({ page, context
     // Warten, bis die gemeldeten Dateien im Cache liegen.
     const deadline = Date.now() + 5000
     while (Date.now() < deadline) {
-      const keys = await caches.open('playlist-generator-v1').then((cache) => cache.keys())
+      const keys = await caches.open('playlist-generator-v2').then((cache) => cache.keys())
       if (keys.some((request) => request.url.includes('/assets/') && request.url.endsWith('.js'))) {
         return
       }

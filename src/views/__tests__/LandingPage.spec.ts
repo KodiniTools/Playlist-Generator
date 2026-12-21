@@ -121,6 +121,10 @@ describe('LandingPage – Aufbau nach dem Vorbild Audio Normalizer', () => {
     const video = () => wrapper.get('.hero-media video')
     expect(video().attributes('src')).toMatch(/playlist-generator-landingpage-de\.mp4$/)
     expect(video().attributes('poster')).toMatch(/playlist-generator-landingpage-de\.webp$/)
+    // Über Vite importiert (Hash-Name im Build), nicht aus public/: sonst liefert
+    // ein Browser- oder Service-Worker-Cache nach einem Update die alte Datei.
+    expect(video().attributes('src')).toContain('/assets/landing/')
+    expect(video().attributes('poster')).toContain('/assets/landing/')
     expect(video().attributes('width')).toBe('1280')
     expect(video().attributes('height')).toBe('720')
     expect(video().attributes()).toHaveProperty('loop')
