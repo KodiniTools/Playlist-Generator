@@ -16,6 +16,7 @@ const MIGRATED = [
   'components/ToolsGrid.vue',
   'assets/kodini-landing-modern.css',
   'components/blog/blogArticle.css',
+  'components/blog/BlogVideo.vue',
 ]
 
 /** Außer --ds-* ist nur die vom SSI-Layout gesetzte Nav-Höhe erlaubt. */

@@ -5,6 +5,7 @@
       <p class="blog-subtitle">
         Erstelle professionelle Wiedergabelisten in Sekundenschnelle - direkt im Browser
       </p>
+      <span class="blog-badge">Video-Tutorial</span>
     </header>
 
     <section class="blog-section">
@@ -22,6 +23,18 @@
         alle Funktionen im Detail vor.
       </p>
     </section>
+
+    <BlogVideo
+      youtube-id="s0JyfQJR3NA"
+      title="Playlist Generator (Video-Tutorial)"
+      :poster="videoPoster"
+      poster-alt="Vorschaubild des Video-Tutorials zum Playlist Generator. Klick lädt das Video von YouTube."
+      play-label="Video abspielen: Playlist Generator (Video-Tutorial)"
+      link-label="Auf YouTube ansehen"
+    >
+      Video-Tutorial: Der Playlist Generator Schritt für Schritt. Das Video lädt erst nach dem Klick
+      von YouTube.
+    </BlogVideo>
 
     <nav class="table-of-contents">
       <h2>Inhaltsverzeichnis</h2>
@@ -379,6 +392,8 @@
 
 <script setup lang="ts">
   import { UiButton } from '../ui'
+  import BlogVideo from './BlogVideo.vue'
+  import videoPoster from '../../assets/blog/playlist-generator-video-de.webp'
 </script>
 
 <style scoped src="./blogArticle.css"></style>
