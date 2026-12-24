@@ -4,6 +4,7 @@
       <iframe
         v-if="playing"
         ref="player"
+        v-bind="isolationAttrs"
         :src="`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`"
         :title="title"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -43,6 +44,10 @@
    * YouTube-Video als Klick-Vorschau (gleiches Muster wie die Blogbeiträge auf
    * kodinitools.com): Vor dem Klick geht keine Anfrage an YouTube. In der
    * Desktop-App bleibt es beim Link, das Video öffnet dort im Standardbrowser.
+   *
+   * Der Server liefert das Tool mit `Cross-Origin-Embedder-Policy: require-corp`.
+   * Damit sperrt der Browser fremde iframes, außer sie sind `credentialless`
+   * (Chrome, Edge). Browser ohne dieses Attribut öffnen das Video bei YouTube.
    */
   const props = defineProps<{
     youtubeId: string
@@ -58,9 +63,13 @@
   const playing = ref(false)
   const player = ref<HTMLIFrameElement | null>(null)
 
+  const isolated = window.crossOriginIsolated === true
+  const canEmbed = !isolated || 'credentialless' in HTMLIFrameElement.prototype
+  const isolationAttrs = isolated ? { credentialless: '' } : {}
+
   async function play(event: MouseEvent) {
     // Strg-/Cmd-/Umschalt-Klick öffnet wie bei jedem Link einen neuen Tab
-    if (IS_DESKTOP || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (IS_DESKTOP || !canEmbed || event.ctrlKey || event.metaKey || event.shiftKey) return
     event.preventDefault()
     playing.value = true
     await nextTick()
