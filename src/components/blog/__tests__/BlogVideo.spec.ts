@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import BlogPage from '../../../views/BlogPage.vue'
 import { useTranslation } from '../../../composables/useTranslation'
 import { mountPage } from '../../../views/__tests__/pageTestUtils'
@@ -41,6 +41,37 @@ describe('BlogVideo', () => {
     const wrapper = mountVideo()
     await wrapper.get('.blog-video__poster').trigger('click', { ctrlKey: true })
     expect(wrapper.find('iframe').exists()).toBe(false)
+  })
+})
+
+describe('BlogVideo unter Cross-Origin-Isolation (COEP require-corp)', () => {
+  beforeEach(() => {
+    vi.stubGlobal('crossOriginIsolated', true)
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    Reflect.deleteProperty(HTMLIFrameElement.prototype, 'credentialless')
+  })
+
+  it('bettet den Player als credentialless iframe ein, wenn der Browser das kann', async () => {
+    const setCredentialless = vi.fn()
+    Object.defineProperty(HTMLIFrameElement.prototype, 'credentialless', {
+      configurable: true,
+      get: () => false,
+      set: setCredentialless,
+    })
+    const wrapper = mountVideo()
+    await wrapper.get('.blog-video__poster').trigger('click')
+    expect(wrapper.find('iframe').exists()).toBe(true)
+    expect(setCredentialless).toHaveBeenCalledWith(true)
+  })
+
+  it('bleibt sonst beim Link zu YouTube statt eines gesperrten Players', async () => {
+    const wrapper = mountVideo()
+    await wrapper.get('.blog-video__poster').trigger('click')
+    expect(wrapper.find('iframe').exists()).toBe(false)
+    expect(wrapper.find('.blog-video__poster').exists()).toBe(true)
   })
 })
 
