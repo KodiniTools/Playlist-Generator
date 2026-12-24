@@ -5,6 +5,7 @@
       <p class="blog-subtitle">
         Create professional playlists in seconds - directly in your browser
       </p>
+      <span class="blog-badge">Video tutorial</span>
     </header>
 
     <section class="blog-section">
@@ -21,6 +22,18 @@
         uploaded. In this comprehensive article, we present all features in detail.
       </p>
     </section>
+
+    <BlogVideo
+      youtube-id="s0JyfQJR3NA"
+      title="Playlist Generator (video tutorial)"
+      :poster="videoPoster"
+      poster-alt="Preview image of the Playlist Generator video tutorial. Clicking loads the video from YouTube."
+      play-label="Play video: Playlist Generator (video tutorial)"
+      link-label="Watch on YouTube"
+    >
+      Video tutorial: the Playlist Generator step by step. The video only loads from YouTube after
+      you click.
+    </BlogVideo>
 
     <nav class="table-of-contents">
       <h2>Table of Contents</h2>
@@ -355,6 +368,8 @@
 
 <script setup lang="ts">
   import { UiButton } from '../ui'
+  import BlogVideo from './BlogVideo.vue'
+  import videoPoster from '../../assets/blog/playlist-generator-video-en.webp'
 </script>
 
 <style scoped src="./blogArticle.css"></style>
