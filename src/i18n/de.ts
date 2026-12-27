@@ -121,6 +121,13 @@ const de = {
   detail6_desc:
     'Läuft im Browser und offline als Web-App. Für Windows gibt es zusätzlich eine Desktop-App.',
 
+  // Tutorial-Video unter den Funktionskarten
+  tutorial_button: 'Tutorial DE',
+  tutorial_title: 'Tutorial: Playlist Generator',
+  tutorial_subtitles: 'Deutsch',
+  tutorial_error:
+    'Das Video konnte nicht geladen werden. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.',
+
   // Trust Badges
 
   // App Preview Labels

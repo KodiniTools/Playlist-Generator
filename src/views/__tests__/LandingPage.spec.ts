@@ -178,3 +178,57 @@ describe('LandingPage – Aufbau nach dem Vorbild Audio Normalizer', () => {
     expect(wrapper.text()).not.toMatch(/Canvas|Winamp|like a pro|perfect/)
   })
 })
+
+describe('LandingPage – Tutorial-Button', () => {
+  beforeEach(() => {
+    useTranslation().setLanguage('de')
+  })
+
+  function mountWithDialog() {
+    return mountPage(LandingPage, { teleport: true })
+  }
+
+  it('steht unter den Funktionskarten und lädt vor dem Klick nichts', () => {
+    const wrapper = mountWithDialog()
+    const button = wrapper.get('.features .features-grid + .tutorial > button')
+    expect(button.text()).toBe('Tutorial DE')
+    expect(wrapper.find('.tutorial-video').exists()).toBe(false)
+  })
+
+  it('spielt auf Deutsch das Video ohne Untertitel und entfernt es beim Schließen', async () => {
+    const wrapper = mountWithDialog()
+    await wrapper.get('.tutorial > button').trigger('click')
+    const video = wrapper.get('[role="dialog"] video')
+    expect(video.attributes('src')).toBe('/videos/playlist-generator.mp4')
+    expect(video.attributes()).toHaveProperty('autoplay')
+    expect(video.attributes()).toHaveProperty('controls')
+    expect(video.find('track').exists()).toBe(false)
+
+    await wrapper.get('[role="dialog"] .ui-icon-button').trigger('click')
+    expect(wrapper.find('.tutorial-video').exists()).toBe(false)
+  })
+
+  it('zeigt auf Englisch dasselbe Video mit englischen Untertiteln', async () => {
+    useTranslation().setLanguage('en')
+    const wrapper = mountWithDialog()
+    const button = wrapper.get('.tutorial > button')
+    expect(button.text()).toBe('Tutorial EN')
+    await button.trigger('click')
+    expect(wrapper.get('.tutorial-video').attributes('src')).toBe('/videos/playlist-generator.mp4')
+    const track = wrapper.get('.tutorial-video track')
+    expect(track.attributes('src')).toBe('/videos/playlist-generator.en.vtt')
+    expect(track.attributes('srclang')).toBe('en')
+    expect(track.attributes()).toHaveProperty('default')
+  })
+
+  it('meldet einen Ladefehler und versucht es beim nächsten Öffnen erneut', async () => {
+    const wrapper = mountWithDialog()
+    await wrapper.get('.tutorial > button').trigger('click')
+    await wrapper.get('.tutorial-video').trigger('error')
+    expect(wrapper.get('[role="alert"]').text()).toContain('konnte nicht geladen werden')
+
+    await wrapper.get('[role="dialog"] .ui-icon-button').trigger('click')
+    await wrapper.get('.tutorial > button').trigger('click')
+    expect(wrapper.find('.tutorial-video').exists()).toBe(true)
+  })
+})

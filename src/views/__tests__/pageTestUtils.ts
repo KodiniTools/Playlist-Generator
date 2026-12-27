@@ -7,8 +7,9 @@ export const RouterLinkStub = {
   template: '<a :href="to"><slot /></a>',
 }
 
-export function mountPage(page: Component) {
-  return mount(page, { global: { stubs: { RouterLink: RouterLinkStub } } })
+/** `stubs`: zusätzliche Stubs, z. B. `{ teleport: true }`, um Dialoge im Wrapper zu finden. */
+export function mountPage(page: Component, stubs: Record<string, boolean> = {}) {
+  return mount(page, { global: { stubs: { RouterLink: RouterLinkStub, ...stubs } } })
 }
 
 /** Erwartete Reihenfolge der Seitenlinks im AppHeader. */

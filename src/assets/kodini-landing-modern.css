@@ -248,6 +248,17 @@ body .landing-page :is(.howto-step, .feature-card, .benefit-card, .tool-link-car
   color: var(--ds-text-2);
 }
 
+/* === Tutorial-Button unter den Funktionskarten === */
+body .landing-page .tutorial {
+  margin-top: var(--ds-space-8);
+  text-align: center;
+}
+
+body .landing-page button.btn-hero {
+  font-family: inherit;
+  cursor: pointer;
+}
+
 /* === So funktioniert's: nummerierte Schritte === */
 body .landing-page .howto-steps {
   margin: 0;
