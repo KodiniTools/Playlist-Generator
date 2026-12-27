@@ -117,7 +117,7 @@ const en: Record<TranslationKey, string> = {
     'Runs in the browser and offline as a web app. A Windows desktop app is also available.',
 
   // Tutorial video below the feature cards
-  tutorial_button: 'Tutorial EN',
+  tutorial_button: 'Tutorial DE/EN',
   tutorial_title: 'Tutorial: Playlist Generator',
   tutorial_subtitles: 'English',
   tutorial_error: 'The video could not be loaded. Check your internet connection and try again.',

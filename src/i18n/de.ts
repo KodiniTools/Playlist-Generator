@@ -122,7 +122,7 @@ const de = {
     'Läuft im Browser und offline als Web-App. Für Windows gibt es zusätzlich eine Desktop-App.',
 
   // Tutorial-Video unter den Funktionskarten
-  tutorial_button: 'Tutorial DE',
+  tutorial_button: 'Tutorial DE/EN',
   tutorial_title: 'Tutorial: Playlist Generator',
   tutorial_subtitles: 'Deutsch',
   tutorial_error:

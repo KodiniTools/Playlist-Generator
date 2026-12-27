@@ -191,7 +191,7 @@ describe('LandingPage – Tutorial-Button', () => {
   it('steht unter den Funktionskarten und lädt vor dem Klick nichts', () => {
     const wrapper = mountWithDialog()
     const button = wrapper.get('.features .features-grid + .tutorial > button')
-    expect(button.text()).toBe('Tutorial DE')
+    expect(button.text()).toBe('Tutorial DE/EN')
     expect(wrapper.find('.tutorial-video').exists()).toBe(false)
   })
 
@@ -212,7 +212,7 @@ describe('LandingPage – Tutorial-Button', () => {
     useTranslation().setLanguage('en')
     const wrapper = mountWithDialog()
     const button = wrapper.get('.tutorial > button')
-    expect(button.text()).toBe('Tutorial EN')
+    expect(button.text()).toBe('Tutorial DE/EN')
     await button.trigger('click')
     expect(wrapper.get('.tutorial-video').attributes('src')).toBe('/videos/playlist-generator.mp4')
     const track = wrapper.get('.tutorial-video track')
