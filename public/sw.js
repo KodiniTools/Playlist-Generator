@@ -97,6 +97,9 @@ self.addEventListener('fetch', (event) => {
   // Eine ganze Datei aus dem Cache als Antwort darauf spielt Safari nicht ab,
   // und ein Video im Cache kostet nur Speicher. Darum immer am Cache vorbei.
   if (request.destination === 'video' || url.pathname.endsWith('.mp4')) return
+  // Tutorial-Video samt Untertiteln (/videos/ auf dem Webserver, außerhalb der
+  // App): ebenso, damit neu hochgeladene Untertitel sofort gelten
+  if (url.pathname.startsWith('/videos/')) return
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request))

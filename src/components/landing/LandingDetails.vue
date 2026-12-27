@@ -9,12 +9,16 @@
           <p>{{ t(detail.descKey) }}</p>
         </div>
       </div>
+      <!-- Desktop-App: /videos/ gibt es nur auf dem Webserver. -->
+      <LandingTutorial v-if="!IS_DESKTOP" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
   import { useTranslation, type TranslationKey } from '../../composables/useTranslation'
+  import { IS_DESKTOP } from '../../utils/desktop'
+  import LandingTutorial from './LandingTutorial.vue'
 
   const { t } = useTranslation()
 

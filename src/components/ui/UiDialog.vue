@@ -62,8 +62,11 @@
       closeLabel?: string
       /** Eigene id, z. B. für aria-controls am auslösenden Button. */
       id?: string
-      /** `lg`: schmale, hohe Ansicht; wächst mit dem Inhalt, scrollt erst darüber, Kopfzeile bleibt stehen. */
-      size?: 'md' | 'lg'
+      /**
+       * `lg`: schmale, hohe Ansicht; wächst mit dem Inhalt, scrollt erst darüber, Kopfzeile bleibt stehen.
+       * `video`: breit für ein 16:9-Video, das auch in niedrigen Fenstern ohne Scrollen passt.
+       */
+      size?: 'md' | 'lg' | 'video'
     }>(),
     { closeLabel: undefined, size: 'md' },
   )
@@ -155,6 +158,11 @@
     flex: 1;
     min-height: 0;
     overflow: auto;
+  }
+
+  /* 9rem: Außenabstand, Innenabstand und Kopfzeile über dem Video */
+  .ui-dialog--video {
+    width: min(1120px, 100%, max(280px, calc((100vh - 9rem) * 16 / 9)));
   }
 
   .ui-dialog:focus {
